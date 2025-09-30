@@ -7,9 +7,10 @@ import { AttendanceCard } from './components/AttendanceCard';
 import { SubjectDetails } from './components/SubjectDetails';
 import { AttendanceHistory } from './components/AttendanceHistory';
 import { AddSubjectModal } from './components/AddSubjectModal';
+import { WhatIfCalculator } from './components/WhatIfCalculator';
 import type { Subject } from './types';
 
-type View = 'dashboard' | 'subject-details' | 'history' | 'add-subject';
+type View = 'dashboard' | 'subject-details' | 'history' | 'add-subject' | 'what-if';
 
 function App() {
   const { subjects, records, stats, addSubject, updateSubject, deleteSubject, markAttendance } = useAttendance();
@@ -133,19 +134,27 @@ function App() {
           <div className="max-w-md mx-auto flex gap-3">
             <button
               onClick={() => setCurrentView('add-subject')}
-              className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-700 dark:via-purple-700 dark:to-pink-700 text-white py-3 rounded-xl font-semibold hover:shadow-xl hover:shadow-purple-500/25 hover:scale-105 active:scale-95 transition-all duration-300 relative overflow-hidden group text-sm"
+              className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-700 dark:via-purple-700 dark:to-pink-700 text-white py-3 rounded-xl font-semibold hover:shadow-xl hover:shadow-purple-500/25 hover:scale-105 active:scale-95 transition-all duration-300 relative overflow-hidden group text-xs"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               <Plus className="w-4 h-4 relative z-10" />
               Add Subject
             </button>
-            <button
+            <div className="flex gap-2 flex-1">
+              <button
+                onClick={() => setCurrentView('what-if')}
+                className="flex-1 flex items-center justify-center gap-1 border-2 border-orange-500 dark:border-orange-400 text-orange-600 dark:text-orange-400 py-3 rounded-xl font-semibold hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50 dark:hover:from-orange-900/20 dark:hover:to-red-900/20 hover:scale-105 active:scale-95 transition-all duration-300 backdrop-blur-sm text-xs"
+              >
+                What If?
+              </button>
+              <button
               onClick={() => setCurrentView('history')}
-              className="flex-1 flex items-center justify-center gap-2 border-2 border-indigo-600 dark:border-indigo-400 text-indigo-600 dark:text-indigo-400 py-3 rounded-xl font-semibold hover:bg-gradient-to-r hover:from-indigo-50 hover:to-purple-50 dark:hover:from-indigo-900/20 dark:hover:to-purple-900/20 hover:scale-105 active:scale-95 transition-all duration-300 backdrop-blur-sm text-sm"
+                className="flex-1 flex items-center justify-center gap-1 border-2 border-indigo-600 dark:border-indigo-400 text-indigo-600 dark:text-indigo-400 py-3 rounded-xl font-semibold hover:bg-gradient-to-r hover:from-indigo-50 hover:to-purple-50 dark:hover:from-indigo-900/20 dark:hover:to-purple-900/20 hover:scale-105 active:scale-95 transition-all duration-300 backdrop-blur-sm text-xs"
             >
               <Calendar className="w-4 h-4" />
               History
             </button>
+            </div>
           </div>
         </div>
       </div>
