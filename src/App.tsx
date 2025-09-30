@@ -120,7 +120,7 @@ function App() {
       <div className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ease-out ${
         showStickyStats ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
       }`}>
-        <div className="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 dark:from-emerald-600 dark:via-teal-600 dark:to-cyan-600 shadow-xl backdrop-blur-xl border-b border-white/20 dark:border-gray-700/50">
+        <div className="bg-gradient-to-r from-slate-800 via-gray-800 to-zinc-800 dark:from-slate-700 dark:via-gray-700 dark:to-zinc-700 shadow-xl backdrop-blur-xl border-b border-white/20 dark:border-gray-700/50">
           <div className="max-w-md mx-auto px-4 py-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
