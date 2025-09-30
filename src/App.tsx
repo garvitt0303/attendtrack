@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Calendar, ArrowLeft, Moon, Sun, Sparkles } from 'lucide-react';
+import { Plus, Calendar, ArrowLeft, Moon, Sun, Sparkles, BarChart3, Target } from 'lucide-react';
 import { useAttendance } from './hooks/useAttendance';
 import { useDarkMode } from './hooks/useDarkMode';
 import { AttendanceOverview } from './components/AttendanceOverview';
@@ -17,6 +17,17 @@ function App() {
   const { isDarkMode, toggleDarkMode } = useDarkMode();
   const [currentView, setCurrentView] = useState<View>('dashboard');
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
+  const [showStickyStats, setShowStickyStats] = React.useState(false);
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      setShowStickyStats(scrollY > 200);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleSubjectClick = (subject: Subject) => {
     setSelectedSubject(subject);
@@ -105,6 +116,34 @@ function App() {
         </div>
       </div>
 
+      {/* Sticky Stats Bar */}
+      <div className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ease-out ${
+        showStickyStats ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
+      }`}>
+        <div className="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 dark:from-emerald-600 dark:via-teal-600 dark:to-cyan-600 shadow-xl backdrop-blur-xl border-b border-white/20 dark:border-gray-700/50">
+          <div className="max-w-md mx-auto px-4 py-2">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1.5 bg-white/20 dark:bg-black/20 rounded-lg px-2 py-1 backdrop-blur-sm">
+                  <BarChart3 className="w-3 h-3 text-white animate-pulse" />
+                  <span className="text-white font-bold text-sm">{stats.overallPercentage}%</span>
+                </div>
+                <div className="flex items-center gap-1.5 bg-white/20 dark:bg-black/20 rounded-lg px-2 py-1 backdrop-blur-sm">
+                  <Target className="w-3 h-3 text-white animate-pulse delay-300" />
+                  <span className="text-white font-bold text-xs">
+                    {stats.overallPercentage < 75 ? `${stats.calculations.classesToReach75} needed` : `${stats.calculations.canSafelyMiss} safe`}
+                  </span>
+                </div>
+              </div>
+              <div className="bg-white/20 dark:bg-black/20 rounded-lg px-2 py-1 backdrop-blur-sm">
+                <span className="text-white font-bold text-xs">
+                  {stats.calculations.totalAttended}/{stats.calculations.totalClasses}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       {/* Main Content */}
       <div className="max-w-md mx-auto p-4 pb-24">
         {/* Overview Card */}
