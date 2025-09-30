@@ -139,8 +139,13 @@ export function SubjectDetails({ subject, onClose, onUpdate, onDelete }: Subject
                 <p className="text-4xl font-bold bg-gradient-to-r from-orange-500 to-pink-500 bg-clip-text text-transparent">{percentage}%</p>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
-                {totalAttendedPoints} class out of {totalClassPoints} total class
+                {localSubject.classesAttended} out of {localSubject.classesHeld} classes attended
               </p>
+              {attendancePerClass > 1 && (
+                <p className="text-xs text-gray-500 dark:text-gray-500 font-medium mt-1">
+                  ({totalAttendedPoints} attendance points out of {totalClassPoints} total)
+                </p>
+              )}
             </div>
           </div>
           </div>
