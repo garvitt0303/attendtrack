@@ -76,32 +76,29 @@ function App() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-slate-900 dark:to-indigo-950 transition-all duration-500">
       {/* Header */}
-      <div className="relative bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-800 dark:via-purple-800 dark:to-pink-800 shadow-xl overflow-hidden">
+      <div className="relative bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-800 dark:via-indigo-800 dark:to-purple-800 shadow-xl overflow-hidden">
         {/* Animated background elements */}
         <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 left-0 w-24 h-24 bg-white rounded-full blur-2xl animate-pulse"></div>
-          <div className="absolute top-6 right-6 w-16 h-16 bg-yellow-300 rounded-full blur-xl animate-bounce"></div>
-          <div className="absolute bottom-0 left-1/2 w-28 h-28 bg-pink-300 rounded-full blur-2xl animate-pulse delay-1000"></div>
+          <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-300 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-0 left-0 w-24 h-24 bg-blue-300 rounded-full blur-2xl animate-pulse delay-700"></div>
+          <div className="absolute top-1/2 left-1/3 w-20 h-20 bg-indigo-300 rounded-full blur-xl animate-pulse delay-1000"></div>
         </div>
         <div className="max-w-md mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="relative">
-                <Sparkles className="w-6 h-6 text-yellow-300 animate-spin" style={{ animationDuration: '3s' }} />
-                <div className="absolute inset-0 w-6 h-6 bg-yellow-300 rounded-full blur-sm opacity-30 animate-ping"></div>
-              </div>
-              <h1 className="text-2xl font-bold text-white tracking-wide bg-gradient-to-r from-white to-yellow-100 bg-clip-text text-transparent">
+            <div>
+              <h1 className="text-2xl font-bold text-white tracking-wide bg-gradient-to-r from-white via-cyan-100 to-blue-100 bg-clip-text text-transparent drop-shadow-lg">
                 AttendTrack
               </h1>
+              <p className="text-xs text-blue-100 font-medium opacity-90">Track your attendance smartly</p>
             </div>
             <button
               onClick={toggleDarkMode}
-              className="p-2 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 hover:border-white/30 transition-all duration-300 hover:scale-110 active:scale-95"
+              className="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 hover:border-white/40 transition-all duration-300 hover:scale-110 active:scale-95 shadow-lg"
             >
               {isDarkMode ? (
-                <Sun className="w-5 h-5 text-yellow-300 drop-shadow-lg" />
+                <Sun className="w-5 h-5 text-yellow-200 drop-shadow-lg" />
               ) : (
-                <Moon className="w-5 h-5 text-blue-200 drop-shadow-lg" />
+                <Moon className="w-5 h-5 text-blue-100 drop-shadow-lg" />
               )}
             </button>
           </div>
