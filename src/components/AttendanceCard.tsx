@@ -70,11 +70,10 @@ export function AttendanceCard({ subject, onMarkPresent, onMarkAbsent, onClick }
           </div>
         </div>
         <div className="ml-4 text-center transform group-hover:scale-105 transition-transform duration-300">
-          <div className="text-xl font-bold bg-gradient-to-br from-indigo-600 to-purple-600 bg-clip-text text-transparent">{totalAttendedPoints}</div>
+          <div className="text-xl font-bold bg-gradient-to-br from-indigo-600 to-purple-600 bg-clip-text text-transparent">{subject.classesAttended}</div>
           <div className="text-xs text-gray-500 dark:text-gray-400 font-medium">attended</div>
         </div>
       </div>
-          <div className="text-lg font-bold bg-gradient-to-br from-indigo-600 to-purple-600 bg-clip-text text-transparent">{subject.classesAttended}</div>
       <div className="flex gap-2 mt-3">
         <button
           onClick={(e) => {
