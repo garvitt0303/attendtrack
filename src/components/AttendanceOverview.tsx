@@ -17,7 +17,7 @@ export function AttendanceOverview({ stats }: AttendanceOverviewProps) {
   };
 
   const getColorClasses = () => {
-    return 'bg-gradient-to-br from-slate-800 via-gray-800 to-zinc-800 dark:from-slate-700 dark:via-gray-700 dark:to-zinc-700 text-white';
+    return 'bg-gradient-to-br from-indigo-600 via-purple-600 to-blue-600 dark:from-indigo-700 dark:via-purple-700 dark:to-blue-700 text-white';
   };
 
   if (stats.totalSubjects === 0) {
