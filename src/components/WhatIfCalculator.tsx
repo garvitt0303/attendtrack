@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Minus, Plus, AlertTriangle, TrendingDown } from 'lucide-react';
+import { ArrowLeft, Minus, Plus, AlertTriangle, TrendingDown, TrendingUp } from 'lucide-react';
 import type { Subject, AttendanceStats } from '../types';
 
 interface WhatIfCalculatorProps {
@@ -10,6 +10,8 @@ interface WhatIfCalculatorProps {
 
 export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorProps) {
   const [classesToMiss, setClassesToMiss] = useState(0);
+  const [classesToAttend, setClassesToAttend] = useState(0);
+  const [calculatorMode, setCalculatorMode] = useState<'miss' | 'attend'>('miss');
 
   // Calculate what happens if user misses classes
   const calculateWhatIf = () => {
@@ -47,20 +49,74 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
     };
   };
 
-  const whatIfData = calculateWhatIf();
+  // Calculate what happens if user attends future classes
+  const calculateAttendanceBoost = () => {
+    if (subjects.length === 0) {
+      return {
+        currentPercentage: 0,
+        newPercentage: 0,
+        percentageIncrease: 0,
+        currentAttended: 0,
+        currentTotal: 0,
+        newAttended: 0,
+        newTotal: 0
+      };
+    }
+
+    const currentTotal = stats.calculations.totalClasses;
+    const currentAttended = stats.calculations.totalAttended;
+    const currentPercentage = stats.overallPercentage;
+
+    // When attending classes, both total and attended increase
+    const newTotal = currentTotal + classesToAttend;
+    const newAttended = currentAttended + classesToAttend; // Assuming all future classes are attended
+    const newPercentage = newTotal > 0 ? Math.round((newAttended / newTotal) * 10000) / 100 : 0;
+    
+    const percentageIncrease = Math.round((newPercentage - currentPercentage) * 100) / 100;
+
+    return {
+      currentPercentage,
+      newPercentage,
+      percentageIncrease,
+      currentAttended,
+      currentTotal,
+      newAttended,
+      newTotal
+    };
+  };
+
+  const whatIfData = calculatorMode === 'miss' ? calculateWhatIf() : calculateAttendanceBoost();
 
   const getImpactColor = () => {
-    if (whatIfData.percentageDrop === 0) return 'text-gray-600 dark:text-gray-400';
-    if (whatIfData.percentageDrop < 2) return 'text-yellow-600 dark:text-yellow-400';
-    if (whatIfData.percentageDrop < 5) return 'text-orange-600 dark:text-orange-400';
-    return 'text-red-600 dark:text-red-400';
+    if (calculatorMode === 'miss') {
+      const drop = whatIfData.percentageDrop || 0;
+      if (drop === 0) return 'text-gray-600 dark:text-gray-400';
+      if (drop < 2) return 'text-yellow-600 dark:text-yellow-400';
+      if (drop < 5) return 'text-orange-600 dark:text-orange-400';
+      return 'text-red-600 dark:text-red-400';
+    } else {
+      const increase = whatIfData.percentageIncrease || 0;
+      if (increase === 0) return 'text-gray-600 dark:text-gray-400';
+      if (increase < 2) return 'text-green-600 dark:text-green-400';
+      if (increase < 5) return 'text-emerald-600 dark:text-emerald-400';
+      return 'text-teal-600 dark:text-teal-400';
+    }
   };
 
   const getImpactBg = () => {
-    if (whatIfData.percentageDrop === 0) return 'from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700';
-    if (whatIfData.percentageDrop < 2) return 'from-yellow-50 to-amber-100 dark:from-yellow-900/20 dark:to-amber-900/20';
-    if (whatIfData.percentageDrop < 5) return 'from-orange-50 to-red-100 dark:from-orange-900/20 dark:to-red-900/20';
-    return 'from-red-50 to-pink-100 dark:from-red-900/20 dark:to-pink-900/20';
+    if (calculatorMode === 'miss') {
+      const drop = whatIfData.percentageDrop || 0;
+      if (drop === 0) return 'from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700';
+      if (drop < 2) return 'from-yellow-50 to-amber-100 dark:from-yellow-900/20 dark:to-amber-900/20';
+      if (drop < 5) return 'from-orange-50 to-red-100 dark:from-orange-900/20 dark:to-red-900/20';
+      return 'from-red-50 to-pink-100 dark:from-red-900/20 dark:to-pink-900/20';
+    } else {
+      const increase = whatIfData.percentageIncrease || 0;
+      if (increase === 0) return 'from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700';
+      if (increase < 2) return 'from-green-50 to-emerald-100 dark:from-green-900/20 dark:to-emerald-900/20';
+      if (increase < 5) return 'from-emerald-50 to-teal-100 dark:from-emerald-900/20 dark:to-teal-900/20';
+      return 'from-teal-50 to-cyan-100 dark:from-teal-900/20 dark:to-cyan-900/20';
+    }
   };
 
   if (subjects.length === 0) {
@@ -68,8 +124,8 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-slate-900 dark:to-indigo-950 transition-all duration-500">
         <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl shadow-xl border-b border-white/20 dark:border-gray-700/50">
           <div className="flex items-center p-3">
-            <button onClick={onClose} className="mr-3 p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-all duration-300 hover:scale-110 active:scale-95">
-              <ArrowLeft className="w-5 h-5 text-red-600 dark:text-red-400 drop-shadow-sm" />
+            <button onClick={onClose} className="mr-3 p-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all duration-300 hover:scale-110 active:scale-95">
+              <ArrowLeft className="w-5 h-5 text-indigo-600 dark:text-indigo-400 drop-shadow-sm" />
             </button>
             <h1 className="text-xl font-bold bg-gradient-to-r from-red-600 to-pink-600 bg-clip-text text-transparent">What If?</h1>
           </div>
@@ -77,7 +133,7 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
         
         <div className="p-4">
           <div className="relative bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-xl p-8 text-center shadow-lg border border-white/20 dark:border-gray-700/50 hover:shadow-xl transition-all duration-300 group overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-red-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
             <div className="relative z-10">
               <AlertTriangle className="w-12 h-12 text-red-400 dark:text-red-500 mx-auto mb-4 animate-pulse group-hover:scale-110 transition-transform duration-300" />
               <p className="text-gray-700 dark:text-gray-300 font-semibold mb-1">No subjects added yet</p>
@@ -93,8 +149,8 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-slate-900 dark:to-indigo-950 transition-all duration-500">
       <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl shadow-xl border-b border-white/20 dark:border-gray-700/50">
         <div className="flex items-center p-3">
-          <button onClick={onClose} className="mr-3 p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-all duration-300 hover:scale-110 active:scale-95">
-            <ArrowLeft className="w-5 h-5 text-red-600 dark:text-red-400 drop-shadow-sm" />
+          <button onClick={onClose} className="mr-3 p-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all duration-300 hover:scale-110 active:scale-95">
+            <ArrowLeft className="w-5 h-5 text-indigo-600 dark:text-indigo-400 drop-shadow-sm" />
           </button>
           <div>
             <h1 className="text-xl font-bold bg-gradient-to-r from-red-600 to-pink-600 bg-clip-text text-transparent">What If?</h1>
@@ -104,26 +160,98 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
       </div>
 
       <div className="p-4">
-        {/* Classes to Miss Selector */}
+        {/* Mode Toggle */}
+        <div className="relative bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-xl shadow-lg p-4 mb-4 border border-white/20 dark:border-gray-700/50">
+          <div className="flex bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
+            <button
+              onClick={() => setCalculatorMode('miss')}
+              className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-md font-semibold text-sm transition-all duration-300 ${
+                calculatorMode === 'miss'
+                  ? 'bg-gradient-to-r from-red-500 to-pink-500 text-white shadow-md'
+                  : 'text-gray-600 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400'
+              }`}
+            >
+              <TrendingDown className="w-4 h-4" />
+              Miss Classes
+            </button>
+            <button
+              onClick={() => setCalculatorMode('attend')}
+              className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-md font-semibold text-sm transition-all duration-300 ${
+                calculatorMode === 'attend'
+                  ? 'bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-md'
+                  : 'text-gray-600 dark:text-gray-400 hover:text-green-500 dark:hover:text-green-400'
+              }`}
+            >
+              <TrendingUp className="w-4 h-4" />
+              Attend Classes
+            </button>
+          </div>
+        </div>
+
+        {/* Classes Selector */}
         <div className="relative bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-xl shadow-lg p-6 mb-6 border border-white/20 dark:border-gray-700/50 hover:shadow-xl transition-all duration-300 overflow-hidden group">
-          <div className="absolute inset-0 bg-gradient-to-br from-red-500/5 via-orange-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
+            calculatorMode === 'miss' 
+              ? 'bg-gradient-to-br from-red-500/5 via-orange-500/5 to-pink-500/5' 
+              : 'bg-gradient-to-br from-green-500/5 via-emerald-500/5 to-teal-500/5'
+          }`}></div>
           <div className="relative z-10">
-            <p className="text-gray-700 dark:text-gray-300 mb-4 font-semibold text-center">Classes to Miss</p>
+            <p className="text-gray-700 dark:text-gray-300 mb-4 font-semibold text-center">
+              {calculatorMode === 'miss' ? 'Classes to Miss' : 'Classes to Attend'}
+            </p>
             <div className="flex items-center justify-center gap-6">
               <button 
-                onClick={() => setClassesToMiss(Math.max(0, classesToMiss - 1))}
-                className="w-12 h-12 rounded-xl border-2 border-red-600 dark:border-red-400 flex items-center justify-center hover:bg-gradient-to-br hover:from-red-50 hover:to-pink-50 dark:hover:from-red-900/20 dark:hover:to-pink-900/20 hover:scale-110 active:scale-95 transition-all duration-300 shadow-md hover:shadow-lg"
+                onClick={() => {
+                  if (calculatorMode === 'miss') {
+                    setClassesToMiss(Math.max(0, classesToMiss - 1));
+                  } else {
+                    setClassesToAttend(Math.max(0, classesToAttend - 1));
+                  }
+                }}
+                className={`w-12 h-12 rounded-xl border-2 flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 shadow-md hover:shadow-lg ${
+                  calculatorMode === 'miss'
+                    ? 'border-red-600 dark:border-red-400 hover:bg-gradient-to-br hover:from-red-50 hover:to-pink-50 dark:hover:from-red-900/20 dark:hover:to-pink-900/20'
+                    : 'border-green-600 dark:border-green-400 hover:bg-gradient-to-br hover:from-green-50 hover:to-emerald-50 dark:hover:from-green-900/20 dark:hover:to-emerald-900/20'
+                }`}
               >
-                <Minus className="w-5 h-5 text-red-600 dark:text-red-400" />
+                <Minus className={`w-5 h-5 ${
+                  calculatorMode === 'miss' 
+                    ? 'text-red-600 dark:text-red-400' 
+                    : 'text-green-600 dark:text-green-400'
+                }`} />
               </button>
-              <div className="bg-gradient-to-br from-red-100 to-pink-100 dark:from-red-900/30 dark:to-pink-900/30 rounded-xl px-8 py-4 shadow-inner">
-                <span className="text-5xl font-bold bg-gradient-to-r from-red-600 to-pink-600 bg-clip-text text-transparent">{classesToMiss}</span>
+              <div className={`rounded-xl px-8 py-4 shadow-inner ${
+                calculatorMode === 'miss'
+                  ? 'bg-gradient-to-br from-red-100 to-pink-100 dark:from-red-900/30 dark:to-pink-900/30'
+                  : 'bg-gradient-to-br from-green-100 to-emerald-100 dark:from-green-900/30 dark:to-emerald-900/30'
+              }`}>
+                <span className={`text-5xl font-bold bg-gradient-to-r bg-clip-text text-transparent ${
+                  calculatorMode === 'miss'
+                    ? 'from-red-600 to-pink-600'
+                    : 'from-green-600 to-emerald-600'
+                }`}>
+                  {calculatorMode === 'miss' ? classesToMiss : classesToAttend}
+                </span>
               </div>
               <button 
-                onClick={() => setClassesToMiss(classesToMiss + 1)}
-                className="w-12 h-12 rounded-xl border-2 border-red-600 dark:border-red-400 flex items-center justify-center hover:bg-gradient-to-br hover:from-red-50 hover:to-pink-50 dark:hover:from-red-900/20 dark:hover:to-pink-900/20 hover:scale-110 active:scale-95 transition-all duration-300 shadow-md hover:shadow-lg"
+                onClick={() => {
+                  if (calculatorMode === 'miss') {
+                    setClassesToMiss(classesToMiss + 1);
+                  } else {
+                    setClassesToAttend(classesToAttend + 1);
+                  }
+                }}
+                className={`w-12 h-12 rounded-xl border-2 flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 shadow-md hover:shadow-lg ${
+                  calculatorMode === 'miss'
+                    ? 'border-red-600 dark:border-red-400 hover:bg-gradient-to-br hover:from-red-50 hover:to-pink-50 dark:hover:from-red-900/20 dark:hover:to-pink-900/20'
+                    : 'border-green-600 dark:border-green-400 hover:bg-gradient-to-br hover:from-green-50 hover:to-emerald-50 dark:hover:from-green-900/20 dark:hover:to-emerald-900/20'
+                }`}
               >
-                <Plus className="w-5 h-5 text-red-600 dark:text-red-400" />
+                <Plus className={`w-5 h-5 ${
+                  calculatorMode === 'miss' 
+                    ? 'text-red-600 dark:text-red-400' 
+                    : 'text-green-600 dark:text-green-400'
+                }`} />
               </button>
             </div>
           </div>
@@ -145,9 +273,19 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
 
           {/* After Missing */}
           <div className={`relative bg-gradient-to-br ${getImpactBg()} backdrop-blur-sm border border-orange-200/50 dark:border-orange-700/50 rounded-xl p-4 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 overflow-hidden group`}>
-            <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-red-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
+              calculatorMode === 'miss' 
+                ? 'bg-gradient-to-br from-orange-500/5 to-red-500/5' 
+                : 'bg-gradient-to-br from-green-500/5 to-emerald-500/5'
+            }`}></div>
             <div className="relative z-10 text-center">
-              <p className="text-orange-800 dark:text-orange-300 font-bold text-sm mb-2">After Missing</p>
+              <p className={`font-bold text-sm mb-2 ${
+                calculatorMode === 'miss'
+                  ? 'text-orange-800 dark:text-orange-300'
+                  : 'text-green-800 dark:text-green-300'
+              }`}>
+                {calculatorMode === 'miss' ? 'After Missing' : 'After Attending'}
+              </p>
               <p className={`text-3xl font-bold mb-1 ${getImpactColor()}`}>{whatIfData.newPercentage}%</p>
               <p className={`text-xs font-medium opacity-80 ${getImpactColor()}`}>
                 {whatIfData.newAttended}/{whatIfData.newTotal} classes
@@ -158,35 +296,58 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
 
         {/* Impact Summary */}
         <div className={`relative bg-gradient-to-br ${getImpactBg()} backdrop-blur-sm rounded-xl shadow-lg p-6 border border-red-200/50 dark:border-red-700/50 hover:shadow-xl transition-all duration-300 overflow-hidden group`}>
-          <div className="absolute inset-0 bg-gradient-to-br from-red-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
+            calculatorMode === 'miss' 
+              ? 'bg-gradient-to-br from-red-500/5 to-pink-500/5' 
+              : 'bg-gradient-to-br from-green-500/5 to-emerald-500/5'
+          }`}></div>
           <div className="relative z-10 text-center">
             <div className="flex items-center justify-center gap-2 mb-3">
-              <TrendingDown className={`w-6 h-6 ${getImpactColor()} group-hover:scale-110 transition-transform duration-300`} />
-              <p className="text-gray-700 dark:text-gray-300 font-semibold">Your attendance will drop by</p>
+              {calculatorMode === 'miss' ? (
+                <TrendingDown className={`w-6 h-6 ${getImpactColor()} group-hover:scale-110 transition-transform duration-300`} />
+              ) : (
+                <TrendingUp className={`w-6 h-6 ${getImpactColor()} group-hover:scale-110 transition-transform duration-300`} />
+              )}
+              <p className="text-gray-700 dark:text-gray-300 font-semibold">
+                {calculatorMode === 'miss' ? 'Your attendance will drop by' : 'Your attendance will increase by'}
+              </p>
             </div>
             <div className="bg-white/50 dark:bg-gray-800/50 rounded-xl p-4 backdrop-blur-sm shadow-inner">
               <p className={`text-5xl font-bold mb-2 ${getImpactColor()}`}>
-                {whatIfData.percentageDrop.toFixed(2)}%
+                {calculatorMode === 'miss' 
+                  ? (whatIfData.percentageDrop || 0).toFixed(2)
+                  : (whatIfData.percentageIncrease || 0).toFixed(2)
+                }%
               </p>
-              {classesToMiss === 0 && (
+              {(calculatorMode === 'miss' ? classesToMiss : classesToAttend) === 0 && (
                 <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
-                  No classes missed - no impact!
+                  {calculatorMode === 'miss' ? 'No classes missed - no impact!' : 'No classes attended - no impact!'}
                 </p>
               )}
-              {classesToMiss === 1 && whatIfData.percentageDrop > 0 && (
+              {calculatorMode === 'miss' && classesToMiss === 1 && (whatIfData.percentageDrop || 0) > 0 && (
                 <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
                   Missing 1 class will reduce your percentage
                 </p>
               )}
-              {classesToMiss > 1 && (
+              {calculatorMode === 'miss' && classesToMiss > 1 && (
                 <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
                   Missing {classesToMiss} classes will significantly impact your attendance
+                </p>
+              )}
+              {calculatorMode === 'attend' && classesToAttend === 1 && (whatIfData.percentageIncrease || 0) > 0 && (
+                <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
+                  Attending 1 class will boost your percentage
+                </p>
+              )}
+              {calculatorMode === 'attend' && classesToAttend > 1 && (
+                <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
+                  Attending {classesToAttend} classes will significantly boost your attendance
                 </p>
               )}
             </div>
             
             {/* Warning messages */}
-            {whatIfData.newPercentage < 75 && whatIfData.currentPercentage >= 75 && (
+            {calculatorMode === 'miss' && whatIfData.newPercentage < 75 && whatIfData.currentPercentage >= 75 && (
               <div className="mt-4 p-3 bg-red-100 dark:bg-red-900/30 border border-red-300 dark:border-red-700 rounded-lg">
                 <p className="text-red-800 dark:text-red-300 font-semibold text-sm flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4" />
@@ -195,11 +356,30 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
               </div>
             )}
             
-            {whatIfData.newPercentage < 60 && (
+            {calculatorMode === 'miss' && whatIfData.newPercentage < 60 && (
               <div className="mt-4 p-3 bg-red-200 dark:bg-red-900/50 border border-red-400 dark:border-red-600 rounded-lg">
                 <p className="text-red-900 dark:text-red-200 font-bold text-sm flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4" />
                   Critical: Attendance will be dangerously low!
+                </p>
+              </div>
+            )}
+
+            {/* Success messages for attendance boost */}
+            {calculatorMode === 'attend' && whatIfData.newPercentage >= 75 && whatIfData.currentPercentage < 75 && (
+              <div className="mt-4 p-3 bg-green-100 dark:bg-green-900/30 border border-green-300 dark:border-green-700 rounded-lg">
+                <p className="text-green-800 dark:text-green-300 font-semibold text-sm flex items-center gap-2">
+                  <TrendingUp className="w-4 h-4" />
+                  Great! You'll reach the 75% attendance target!
+                </p>
+              </div>
+            )}
+
+            {calculatorMode === 'attend' && whatIfData.newPercentage >= 85 && (
+              <div className="mt-4 p-3 bg-emerald-100 dark:bg-emerald-900/30 border border-emerald-300 dark:border-emerald-700 rounded-lg">
+                <p className="text-emerald-800 dark:text-emerald-300 font-bold text-sm flex items-center gap-2">
+                  <TrendingUp className="w-4 h-4" />
+                  Excellent! You'll achieve outstanding attendance!
                 </p>
               </div>
             )}
