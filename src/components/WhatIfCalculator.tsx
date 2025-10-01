@@ -97,9 +97,9 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
     } else {
       const increase = whatIfData.percentageIncrease || 0;
       if (increase === 0) return 'text-gray-600 dark:text-gray-400';
-      if (increase < 2) return 'text-green-600 dark:text-green-400';
-      if (increase < 5) return 'text-emerald-600 dark:text-emerald-400';
-      return 'text-teal-600 dark:text-teal-400';
+      if (increase < 2) return 'text-blue-600 dark:text-blue-400';
+      if (increase < 5) return 'text-indigo-600 dark:text-indigo-400';
+      return 'text-purple-600 dark:text-purple-400';
     }
   };
 
@@ -113,9 +113,9 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
     } else {
       const increase = whatIfData.percentageIncrease || 0;
       if (increase === 0) return 'from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700';
-      if (increase < 2) return 'from-green-50 to-emerald-100 dark:from-green-900/20 dark:to-emerald-900/20';
-      if (increase < 5) return 'from-emerald-50 to-teal-100 dark:from-emerald-900/20 dark:to-teal-900/20';
-      return 'from-teal-50 to-cyan-100 dark:from-teal-900/20 dark:to-cyan-900/20';
+      if (increase < 2) return 'from-blue-50 to-indigo-100 dark:from-blue-900/20 dark:to-indigo-900/20';
+      if (increase < 5) return 'from-indigo-50 to-purple-100 dark:from-indigo-900/20 dark:to-purple-900/20';
+      return 'from-purple-50 to-violet-100 dark:from-purple-900/20 dark:to-violet-900/20';
     }
   };
 
@@ -272,17 +272,21 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
           </div>
 
           {/* After Missing */}
-          <div className={`relative bg-gradient-to-br ${getImpactBg()} backdrop-blur-sm border border-orange-200/50 dark:border-orange-700/50 rounded-lg p-3 shadow-sm hover:shadow-md hover:scale-105 transition-all duration-300 overflow-hidden group`}>
+          <div className={`relative bg-gradient-to-br ${getImpactBg()} backdrop-blur-sm border ${
+            calculatorMode === 'miss' 
+              ? 'border-orange-200/50 dark:border-orange-700/50' 
+              : 'border-blue-200/50 dark:border-blue-700/50'
+          } rounded-lg p-3 shadow-sm hover:shadow-md hover:scale-105 transition-all duration-300 overflow-hidden group`}>
             <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
               calculatorMode === 'miss' 
                 ? 'bg-gradient-to-br from-orange-500/5 to-red-500/5' 
-                : 'bg-gradient-to-br from-green-500/5 to-emerald-500/5'
+                : 'bg-gradient-to-br from-blue-500/5 to-indigo-500/5'
             }`}></div>
             <div className="relative z-10 text-center">
               <p className={`font-bold text-xs mb-1 ${
                 calculatorMode === 'miss'
                   ? 'text-orange-800 dark:text-orange-300'
-                  : 'text-green-800 dark:text-green-300'
+                  : 'text-blue-800 dark:text-blue-300'
               }`}>
                 {calculatorMode === 'miss' ? 'After Missing' : 'After Attending'}
               </p>
@@ -295,11 +299,15 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
         </div>
 
         {/* Impact Summary */}
-        <div className={`relative bg-gradient-to-br ${getImpactBg()} backdrop-blur-sm rounded-lg shadow-md p-4 border border-red-200/50 dark:border-red-700/50 hover:shadow-lg transition-all duration-300 overflow-hidden group`}>
+        <div className={`relative bg-gradient-to-br ${getImpactBg()} backdrop-blur-sm rounded-lg shadow-md p-4 border ${
+          calculatorMode === 'miss' 
+            ? 'border-red-200/50 dark:border-red-700/50' 
+            : 'border-blue-200/50 dark:border-blue-700/50'
+        } hover:shadow-lg transition-all duration-300 overflow-hidden group`}>
           <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
             calculatorMode === 'miss' 
               ? 'bg-gradient-to-br from-red-500/5 to-pink-500/5' 
-              : 'bg-gradient-to-br from-green-500/5 to-emerald-500/5'
+              : 'bg-gradient-to-br from-blue-500/5 to-indigo-500/5'
           }`}></div>
           <div className="relative z-10 text-center">
             <div className="flex items-center justify-center gap-1.5 mb-2">
@@ -367,8 +375,8 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
 
             {/* Success messages for attendance boost */}
             {calculatorMode === 'attend' && whatIfData.newPercentage >= 75 && whatIfData.currentPercentage < 75 && (
-              <div className="mt-3 p-2 bg-green-100 dark:bg-green-900/30 border border-green-300 dark:border-green-700 rounded-md">
-                <p className="text-green-800 dark:text-green-300 font-semibold text-xs flex items-center gap-1.5">
+              <div className="mt-3 p-2 bg-blue-100 dark:bg-blue-900/30 border border-blue-300 dark:border-blue-700 rounded-md">
+                <p className="text-blue-800 dark:text-blue-300 font-semibold text-xs flex items-center gap-1.5">
                   <TrendingUp className="w-3 h-3" />
                   Great! You'll reach the 75% attendance target!
                 </p>
@@ -376,8 +384,8 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
             )}
 
             {calculatorMode === 'attend' && whatIfData.newPercentage >= 85 && (
-              <div className="mt-3 p-2 bg-emerald-100 dark:bg-emerald-900/30 border border-emerald-300 dark:border-emerald-700 rounded-md">
-                <p className="text-emerald-800 dark:text-emerald-300 font-bold text-xs flex items-center gap-1.5">
+              <div className="mt-3 p-2 bg-indigo-100 dark:bg-indigo-900/30 border border-indigo-300 dark:border-indigo-700 rounded-md">
+                <p className="text-indigo-800 dark:text-indigo-300 font-bold text-xs flex items-center gap-1.5">
                   <TrendingUp className="w-3 h-3" />
                   Excellent! You'll achieve outstanding attendance!
                 </p>
