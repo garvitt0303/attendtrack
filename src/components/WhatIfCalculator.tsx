@@ -12,6 +12,8 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
   const [classesToMiss, setClassesToMiss] = useState(0);
   const [classesToAttend, setClassesToAttend] = useState(0);
   const [calculatorMode, setCalculatorMode] = useState<'miss' | 'attend'>('miss');
+  const [holdTimer, setHoldTimer] = useState<NodeJS.Timeout | null>(null);
+  const [isHolding, setIsHolding] = useState(false);
 
   // Calculate what happens if user misses classes
   const calculateWhatIf = () => {
@@ -119,6 +121,34 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
     }
   };
 
+  const handleMouseDown = (mode: 'miss' | 'attend') => {
+    setIsHolding(true);
+    const timer = setTimeout(() => {
+      if (mode === 'miss') {
+        setClassesToMiss(0);
+      } else {
+        setClassesToAttend(0);
+      }
+      setIsHolding(false);
+    }, 800); // Reset after 800ms of holding
+    setHoldTimer(timer);
+  };
+
+  const handleMouseUp = () => {
+    if (holdTimer) {
+      clearTimeout(holdTimer);
+      setHoldTimer(null);
+    }
+    setIsHolding(false);
+  };
+
+  const handleMouseLeave = () => {
+    if (holdTimer) {
+      clearTimeout(holdTimer);
+      setHoldTimer(null);
+    }
+    setIsHolding(false);
+  };
   if (subjects.length === 0) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-slate-900 dark:to-indigo-950 transition-all duration-500">
@@ -201,24 +231,38 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
             </p>
             <div className="flex items-center justify-center gap-4">
               <button 
+                onMouseDown={() => handleMouseDown(calculatorMode)}
+                onMouseUp={handleMouseUp}
+                onMouseLeave={handleMouseLeave}
+                onTouchStart={() => handleMouseDown(calculatorMode)}
+                onTouchEnd={handleMouseUp}
                 onClick={() => {
-                  if (calculatorMode === 'miss') {
-                    setClassesToMiss(Math.max(0, classesToMiss - 1));
-                  } else {
-                    setClassesToAttend(Math.max(0, classesToAttend - 1));
+                  if (!isHolding) {
+                    if (calculatorMode === 'miss') {
+                      setClassesToMiss(Math.max(0, classesToMiss - 1));
+                    } else {
+                      setClassesToAttend(Math.max(0, classesToAttend - 1));
+                    }
                   }
                 }}
-                className={`w-10 h-10 rounded-lg border-2 flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 shadow-sm hover:shadow-md ${
+                className={`relative w-10 h-10 rounded-lg border-2 flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 shadow-sm hover:shadow-md ${
                   calculatorMode === 'miss'
                     ? 'border-red-600 dark:border-red-400 hover:bg-gradient-to-br hover:from-red-50 hover:to-pink-50 dark:hover:from-red-900/20 dark:hover:to-pink-900/20'
-                    : 'border-green-600 dark:border-green-400 hover:bg-gradient-to-br hover:from-green-50 hover:to-emerald-50 dark:hover:from-green-900/20 dark:hover:to-emerald-900/20'
-                }`}
+                    : 'border-indigo-600 dark:border-indigo-400 hover:bg-gradient-to-br hover:from-indigo-50 hover:to-purple-50 dark:hover:from-indigo-900/20 dark:hover:to-purple-900/20'
+                } ${isHolding ? 'animate-pulse scale-95' : ''}`}
               >
+                {isHolding && (
+                  <div className={`absolute inset-0 rounded-lg border-2 ${
+                    calculatorMode === 'miss' 
+                      ? 'border-red-400 bg-red-100/50 dark:border-red-500 dark:bg-red-900/30' 
+                      : 'border-indigo-400 bg-indigo-100/50 dark:border-indigo-500 dark:bg-indigo-900/30'
+                  } animate-ping`}></div>
+                )}
                 <Minus className={`w-4 h-4 ${
                   calculatorMode === 'miss' 
                     ? 'text-red-600 dark:text-red-400' 
-                    : 'text-green-600 dark:text-green-400'
-                }`} />
+                    : 'text-indigo-600 dark:text-indigo-400'
+                } relative z-10`} />
               </button>
               <div className={`rounded-xl px-8 py-4 shadow-inner ${
                 calculatorMode === 'miss'
