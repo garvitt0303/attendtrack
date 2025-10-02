@@ -4,27 +4,30 @@ import type { Subject } from '../types';
 
 interface AttendanceCardProps {
   subject: Subject;
+  threshold: number;
   onMarkPresent: () => void;
   onMarkAbsent: () => void;
   onClick: () => void;
 }
 
-export function AttendanceCard({ subject, onMarkPresent, onMarkAbsent, onClick }: AttendanceCardProps) {
+export function AttendanceCard({ subject, threshold, onMarkPresent, onMarkAbsent, onClick }: AttendanceCardProps) {
   // Calculate actual attendance points considering attendance per class
   const attendancePerClass = subject.attendancePerClass || 1;
   const totalClassPoints = subject.classesHeld * attendancePerClass;
   const totalAttendedPoints = subject.classesAttended * attendancePerClass;
   const percentage = totalClassPoints > 0 ? Math.round((totalAttendedPoints / totalClassPoints) * 10000) / 100 : 0;
-  
+
+  const needsImprovementThreshold = Math.max(threshold - 15, 0);
+
   const getColorClasses = () => {
-    if (percentage >= 75) return 'bg-green-500';
-    if (percentage >= 60) return 'bg-orange-500';
+    if (percentage >= threshold) return 'bg-green-500';
+    if (percentage >= needsImprovementThreshold) return 'bg-orange-500';
     return 'bg-red-500';
   };
 
   const getStatusIcon = () => {
-    if (percentage >= 75) return <Check className="w-4 h-4 text-white bg-green-500 rounded-full p-0.5" />;
-    if (percentage >= 60) return null;
+    if (percentage >= threshold) return <Check className="w-4 h-4 text-white bg-green-500 rounded-full p-0.5" />;
+    if (percentage >= needsImprovementThreshold) return null;
     return <X className="w-4 h-4 text-white bg-red-500 rounded-full p-0.5" />;
   };
 

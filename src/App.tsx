@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Calendar, ArrowLeft, Moon, Sun, Sparkles, BarChart3, Target } from 'lucide-react';
+import { Plus, Calendar, ArrowLeft, Moon, Sun, Sparkles, BarChart3, Target, Settings } from 'lucide-react';
 import { useAttendance } from './hooks/useAttendance';
 import { useDarkMode } from './hooks/useDarkMode';
 import { AttendanceOverview } from './components/AttendanceOverview';
@@ -8,12 +8,13 @@ import { SubjectDetails } from './components/SubjectDetails';
 import { AttendanceHistory } from './components/AttendanceHistory';
 import { AddSubjectModal } from './components/AddSubjectModal';
 import { WhatIfCalculator } from './components/WhatIfCalculator';
+import { SettingsModal } from './components/SettingsModal';
 import type { Subject } from './types';
 
-type View = 'dashboard' | 'subject-details' | 'history' | 'add-subject' | 'what-if';
+type View = 'dashboard' | 'subject-details' | 'history' | 'add-subject' | 'what-if' | 'settings';
 
 function App() {
-  const { subjects, records, stats, addSubject, updateSubject, deleteSubject, markAttendance } = useAttendance();
+  const { subjects, records, stats, threshold, setThreshold, addSubject, updateSubject, deleteSubject, markAttendance } = useAttendance();
   const { isDarkMode, toggleDarkMode } = useDarkMode();
   const [currentView, setCurrentView] = useState<View>('dashboard');
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
@@ -102,16 +103,24 @@ function App() {
               </h1>
               <p className="text-xs text-blue-100 font-medium opacity-90">Track your attendance smartly</p>
             </div>
-            <button
-              onClick={toggleDarkMode}
-              className="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 hover:border-white/40 transition-all duration-300 hover:scale-110 active:scale-95 shadow-lg"
-            >
-              {isDarkMode ? (
-                <Sun className="w-5 h-5 text-yellow-200 drop-shadow-lg" />
-              ) : (
-                <Moon className="w-5 h-5 text-blue-100 drop-shadow-lg" />
-              )}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setCurrentView('settings')}
+                className="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 hover:border-white/40 transition-all duration-300 hover:scale-110 active:scale-95 shadow-lg"
+              >
+                <Settings className="w-5 h-5 text-blue-100 drop-shadow-lg" />
+              </button>
+              <button
+                onClick={toggleDarkMode}
+                className="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 hover:border-white/40 transition-all duration-300 hover:scale-110 active:scale-95 shadow-lg"
+              >
+                {isDarkMode ? (
+                  <Sun className="w-5 h-5 text-yellow-200 drop-shadow-lg" />
+                ) : (
+                  <Moon className="w-5 h-5 text-blue-100 drop-shadow-lg" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -131,7 +140,7 @@ function App() {
                 <div className="flex items-center gap-1.5 bg-white/20 dark:bg-black/20 rounded-lg px-2 py-1 backdrop-blur-sm">
                   <Target className="w-3 h-3 text-white animate-pulse delay-300" />
                   <span className="text-white font-bold text-xs">
-                    {stats.overallPercentage < 75 ? `${stats.calculations.classesToReach75} needed` : `${stats.calculations.canSafelyMiss} safe`}
+                    {stats.overallPercentage < stats.threshold ? `${stats.calculations.classesToReachTarget} needed` : `${stats.calculations.canSafelyMiss} safe`}
                   </span>
                 </div>
               </div>
@@ -155,6 +164,7 @@ function App() {
             <AttendanceCard
               key={subject.id}
               subject={subject}
+              threshold={threshold}
               onMarkPresent={() => markAttendance(subject.id, 'present')}
               onMarkAbsent={() => markAttendance(subject.id, 'absent')}
               onClick={() => handleSubjectClick(subject)}
@@ -209,6 +219,15 @@ function App() {
       {currentView === 'add-subject' && (
         <AddSubjectModal
           onAdd={handleAddSubject}
+          onClose={() => setCurrentView('dashboard')}
+        />
+      )}
+
+      {/* Settings Modal */}
+      {currentView === 'settings' && (
+        <SettingsModal
+          currentThreshold={threshold}
+          onSave={setThreshold}
           onClose={() => setCurrentView('dashboard')}
         />
       )}

@@ -16,7 +16,7 @@ export interface AttendanceRecord {
 }
 
 export interface AttendanceCalculations {
-  classesToReach75: number;
+  classesToReachTarget: number;
   canSafelyMiss: number;
   totalClasses: number;
   totalAttended: number;
@@ -26,4 +26,5 @@ export interface AttendanceStats {
   overallPercentage: number;
   attendanceLevel: 'excellent' | 'good' | 'needs-improvement' | 'poor';
   calculations: AttendanceCalculations;
+  threshold: number;
 }

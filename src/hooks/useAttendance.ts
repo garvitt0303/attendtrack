@@ -5,6 +5,7 @@ import type { Subject, AttendanceRecord, AttendanceStats, AttendanceCalculations
 export function useAttendance() {
   const [storedSubjects, setStoredSubjects] = useLocalStorage<Subject[]>('attendance-subjects', []);
   const [storedRecords, setStoredRecords] = useLocalStorage<AttendanceRecord[]>('attendance-records', []);
+  const [threshold, setThreshold] = useLocalStorage<number>('attendance-threshold', 75);
 
   // Convert date strings back to Date objects
   const subjects = useMemo(() => 
@@ -79,62 +80,52 @@ export function useAttendance() {
 
   const stats: AttendanceStats = useMemo(() => {
     const totalSubjects = subjects.length;
-    
+    const thresholdDecimal = threshold / 100;
+
     if (totalSubjects === 0) {
       return {
         totalSubjects: 0,
         overallPercentage: 0,
         attendanceLevel: 'poor',
         calculations: {
-          classesToReach75: 0,
+          classesToReachTarget: 0,
           canSafelyMiss: 0,
           totalClasses: 0,
           totalAttended: 0
-        }
+        },
+        threshold
       };
     }
 
     const totalClasses = subjects.reduce((sum, s) => sum + (s.classesHeld * (s.attendancePerClass || 1)), 0);
     const totalAttended = subjects.reduce((sum, s) => sum + (s.classesAttended * (s.attendancePerClass || 1)), 0);
-    
-    // Fix: Ensure proper percentage calculation with proper rounding
-    const overallPercentage = totalClasses > 0 ? Math.round((totalAttended / totalClasses) * 10000) / 100 : 0;
-    
-    let attendanceLevel: AttendanceStats['attendanceLevel'] = 'poor';
-    if (overallPercentage >= 85) attendanceLevel = 'excellent';
-    else if (overallPercentage >= 75) attendanceLevel = 'good';
-    else if (overallPercentage >= 60) attendanceLevel = 'needs-improvement';
 
-    // Fix: Calculate classes needed to reach 75% - corrected formula
-    let classesToReach75 = 0;
-    if (overallPercentage < 75) {
-      // To reach 75%: (totalAttended + attendedInNewClasses) / (totalClasses + newClasses) = 0.75
-      // Assuming all new classes are attended: (totalAttended + x) / (totalClasses + x) = 0.75
-      // Solving: totalAttended + x = 0.75 * (totalClasses + x)
-      // totalAttended + x = 0.75 * totalClasses + 0.75 * x
-      // x - 0.75 * x = 0.75 * totalClasses - totalAttended
-      // 0.25 * x = 0.75 * totalClasses - totalAttended
-      // x = (0.75 * totalClasses - totalAttended) / 0.25
-      const targetAttended = 0.75 * totalClasses;
+    const overallPercentage = totalClasses > 0 ? Math.round((totalAttended / totalClasses) * 10000) / 100 : 0;
+
+    let attendanceLevel: AttendanceStats['attendanceLevel'] = 'poor';
+    const excellentThreshold = Math.min(threshold + 10, 100);
+    const needsImprovementThreshold = Math.max(threshold - 15, 0);
+
+    if (overallPercentage >= excellentThreshold) attendanceLevel = 'excellent';
+    else if (overallPercentage >= threshold) attendanceLevel = 'good';
+    else if (overallPercentage >= needsImprovementThreshold) attendanceLevel = 'needs-improvement';
+
+    let classesToReachTarget = 0;
+    if (overallPercentage < threshold) {
+      const targetAttended = thresholdDecimal * totalClasses;
       if (totalAttended < targetAttended) {
-        classesToReach75 = Math.ceil((targetAttended - totalAttended) / 0.25);
+        classesToReachTarget = Math.ceil((targetAttended - totalAttended) / (1 - thresholdDecimal));
       }
     }
 
-    // Fix: Calculate classes that can be safely missed - corrected formula
     let canSafelyMiss = 0;
-    if (overallPercentage >= 75) {
-      // To maintain 75%: totalAttended / (totalClasses + missedClasses) >= 0.75
-      // Solving: totalAttended >= 0.75 * (totalClasses + x)
-      // totalAttended >= 0.75 * totalClasses + 0.75 * x
-      // totalAttended - 0.75 * totalClasses >= 0.75 * x
-      // x <= (totalAttended - 0.75 * totalClasses) / 0.75
-      const buffer = totalAttended - (0.75 * totalClasses);
-      canSafelyMiss = buffer > 0 ? Math.floor(buffer / 0.75) : 0;
+    if (overallPercentage >= threshold) {
+      const buffer = totalAttended - (thresholdDecimal * totalClasses);
+      canSafelyMiss = buffer > 0 ? Math.floor(buffer / thresholdDecimal) : 0;
     }
 
     const calculations: AttendanceCalculations = {
-      classesToReach75,
+      classesToReachTarget,
       canSafelyMiss,
       totalClasses,
       totalAttended
@@ -145,13 +136,16 @@ export function useAttendance() {
       overallPercentage,
       attendanceLevel,
       calculations,
+      threshold
     };
-  }, [subjects]);
+  }, [subjects, threshold]);
 
   return {
     subjects,
     records,
     stats,
+    threshold,
+    setThreshold,
     addSubject,
     updateSubject,
     deleteSubject,
