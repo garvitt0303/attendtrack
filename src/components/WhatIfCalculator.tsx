@@ -296,7 +296,7 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
                     : 'focus:ring-green-500'
                 } cursor-text`}
                 style={{ fontSize: '0px' }}
-              </div>
+              />
               <button 
                 onClick={() => {
                   if (calculatorMode === 'miss') {
