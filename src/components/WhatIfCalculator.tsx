@@ -427,11 +427,11 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
             </div>
             
             {/* Warning messages */}
-            {calculatorMode === 'miss' && whatIfData.newPercentage < stats.threshold && whatIfData.currentPercentage >= stats.threshold && (
+            {calculatorMode === 'miss' && whatIfData.newPercentage < 75 && whatIfData.currentPercentage >= 75 && (
               <div className="mt-3 p-2 bg-red-100 dark:bg-red-900/30 border border-red-300 dark:border-red-700 rounded-md">
                 <p className="text-red-800 dark:text-red-300 font-semibold text-xs flex items-center gap-1.5">
                   <AlertTriangle className="w-3 h-3" />
-                  Warning: You'll drop below {stats.threshold}% attendance!
+                  Warning: You'll drop below 75% attendance!
                 </p>
               </div>
             )}
@@ -446,11 +446,11 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
             )}
 
             {/* Success messages for attendance boost */}
-            {calculatorMode === 'attend' && whatIfData.newPercentage >= stats.threshold && whatIfData.currentPercentage < stats.threshold && (
+            {calculatorMode === 'attend' && whatIfData.newPercentage >= 75 && whatIfData.currentPercentage < 75 && (
               <div className="mt-3 p-2 bg-blue-100 dark:bg-blue-900/30 border border-blue-300 dark:border-blue-700 rounded-md">
                 <p className="text-blue-800 dark:text-blue-300 font-semibold text-xs flex items-center gap-1.5">
                   <TrendingUp className="w-3 h-3" />
-                  Great! You'll reach the {stats.threshold}% attendance target!
+                  Great! You'll reach the 75% attendance target!
                 </p>
               </div>
             )}

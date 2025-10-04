@@ -52,15 +52,15 @@ export function AttendanceOverview({ stats }: AttendanceOverviewProps) {
             <p className="text-white/95 text-sm font-semibold mb-2 bg-white/10 px-2 py-1 rounded-full backdrop-blur-sm inline-block">{getStatusMessage()}</p>
             
             {/* Additional info based on attendance level */}
-            {stats.overallPercentage >= stats.threshold && calculations.canSafelyMiss > 0 && (
+            {stats.overallPercentage >= 75 && calculations.canSafelyMiss > 0 && (
               <p className="text-white/90 text-xs font-medium bg-white/10 px-2 py-1 rounded-lg backdrop-blur-sm">
                 ✨ You can safely miss {calculations.canSafelyMiss} more classes
               </p>
             )}
-
-            {stats.overallPercentage < stats.threshold && calculations.classesToReachTarget > 0 && (
+          
+            {stats.overallPercentage < 75 && calculations.classesToReach75 > 0 && (
               <p className="text-white/90 text-xs font-medium bg-white/10 px-2 py-1 rounded-lg backdrop-blur-sm">
-                🎯 Need {calculations.classesToReachTarget} more classes to reach {stats.threshold}%
+                🎯 Need {calculations.classesToReach75} more classes to reach 75%
               </p>
             )}
           </div>
@@ -78,14 +78,14 @@ export function AttendanceOverview({ stats }: AttendanceOverviewProps) {
             <div className="flex items-center gap-1.5 mb-2">
               <Target className="w-4 h-4 text-orange-600 dark:text-orange-400 group-hover:rotate-12 transition-transform duration-300" />
               <span className="text-xs font-semibold text-orange-800 dark:text-orange-300">
-              {stats.overallPercentage < stats.threshold ? `To Reach ${stats.threshold}%` : 'Safe to Miss'}
+              {stats.overallPercentage < 75 ? 'To Reach 75%' : 'Safe to Miss'}
               </span>
             </div>
             <p className="text-2xl font-bold text-orange-600 dark:text-orange-400 mb-0.5">
-              {stats.overallPercentage < stats.threshold ? calculations.classesToReachTarget : calculations.canSafelyMiss}
+              {stats.overallPercentage < 75 ? calculations.classesToReach75 : calculations.canSafelyMiss}
             </p>
             <p className="text-xs text-orange-600/80 dark:text-orange-400/80 font-medium">
-              {stats.overallPercentage < stats.threshold ? 'classes needed' : 'classes you can miss'}
+              {stats.overallPercentage < 75 ? 'classes needed' : 'classes you can miss'}
             </p>
           </div>
         </div>
