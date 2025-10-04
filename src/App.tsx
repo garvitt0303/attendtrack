@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Calendar, ArrowLeft, Moon, Sun, Sparkles, BarChart3, Target, Settings } from 'lucide-react';
+import { Plus, Calendar, BarChart3, Target, Settings } from 'lucide-react';
 import { useAttendance } from './hooks/useAttendance';
 import { useDarkMode } from './hooks/useDarkMode';
 import { AttendanceOverview } from './components/AttendanceOverview';
@@ -103,24 +103,12 @@ function App() {
               </h1>
               <p className="text-xs text-blue-100 font-medium opacity-90">Track your attendance smartly</p>
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setCurrentView('settings')}
-                className="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 hover:border-white/40 transition-all duration-300 hover:scale-110 active:scale-95 shadow-lg"
-              >
-                <Settings className="w-5 h-5 text-blue-100 drop-shadow-lg" />
-              </button>
-              <button
-                onClick={toggleDarkMode}
-                className="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 hover:border-white/40 transition-all duration-300 hover:scale-110 active:scale-95 shadow-lg"
-              >
-                {isDarkMode ? (
-                  <Sun className="w-5 h-5 text-yellow-200 drop-shadow-lg" />
-                ) : (
-                  <Moon className="w-5 h-5 text-blue-100 drop-shadow-lg" />
-                )}
-              </button>
-            </div>
+            <button
+              onClick={() => setCurrentView('settings')}
+              className="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 hover:border-white/40 transition-all duration-300 hover:scale-110 active:scale-95 shadow-lg"
+            >
+              <Settings className="w-5 h-5 text-blue-100 drop-shadow-lg" />
+            </button>
           </div>
         </div>
       </div>
@@ -227,7 +215,9 @@ function App() {
       {currentView === 'settings' && (
         <SettingsModal
           currentThreshold={threshold}
+          isDarkMode={isDarkMode}
           onSave={setThreshold}
+          onToggleDarkMode={toggleDarkMode}
           onClose={() => setCurrentView('dashboard')}
         />
       )}
