@@ -4,39 +4,39 @@ import type { Subject } from '../types';
 
 interface AttendanceCardProps {
   subject: Subject;
-  threshold: number;
   onMarkPresent: () => void;
   onMarkAbsent: () => void;
   onClick: () => void;
 }
 
-export function AttendanceCard({ subject, threshold, onMarkPresent, onMarkAbsent, onClick }: AttendanceCardProps) {
+export function AttendanceCard({ subject, onMarkPresent, onMarkAbsent, onClick }: AttendanceCardProps) {
+  // Calculate actual attendance points considering attendance per class
   const attendancePerClass = subject.attendancePerClass || 1;
   const totalClassPoints = subject.classesHeld * attendancePerClass;
   const totalAttendedPoints = subject.classesAttended * attendancePerClass;
   const percentage = totalClassPoints > 0 ? Math.round((totalAttendedPoints / totalClassPoints) * 10000) / 100 : 0;
-
-  const needsImprovementThreshold = Math.max(threshold - 15, 0);
-
+  
   const getColorClasses = () => {
-    if (percentage >= threshold) return 'bg-green-500';
-    if (percentage >= needsImprovementThreshold) return 'bg-orange-500';
+    if (percentage >= 75) return 'bg-green-500';
+    if (percentage >= 60) return 'bg-orange-500';
     return 'bg-red-500';
   };
 
   const getStatusIcon = () => {
-    if (percentage >= threshold) return <Check className="w-4 h-4 text-white bg-green-500 rounded-full p-0.5" />;
-    if (percentage >= needsImprovementThreshold) return null;
+    if (percentage >= 75) return <Check className="w-4 h-4 text-white bg-green-500 rounded-full p-0.5" />;
+    if (percentage >= 60) return null;
     return <X className="w-4 h-4 text-white bg-red-500 rounded-full p-0.5" />;
   };
 
   return (
     <div className="group relative bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-xl shadow-md border border-white/20 dark:border-gray-700/50 p-4 hover:shadow-lg hover:shadow-indigo-500/10 hover:scale-[1.01] transition-all duration-300 overflow-hidden">
+      {/* Animated background gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 via-purple-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
+      
+      {/* Content */}
       <div className="relative z-10">
       <div className="flex items-center justify-between mb-2">
-        <button
+        <button 
           onClick={onClick}
           className="flex items-center flex-1 text-left group-hover:translate-x-0.5 transition-transform duration-300"
         >
@@ -47,16 +47,17 @@ export function AttendanceCard({ subject, threshold, onMarkPresent, onMarkAbsent
           {getStatusIcon()}
         </div>
       </div>
-
+      
       <div className="flex items-center justify-between mb-3">
         <div className="flex-1">
           <div className="flex justify-between text-xs font-medium text-gray-600 dark:text-gray-300 mb-1.5">
             <span className="text-base font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">{percentage}%</span>
             <span className="text-xs opacity-75">out of {subject.classesHeld} classes</span>
           </div>
+          {/* New animated progress bar */}
           <div className="relative w-full bg-gradient-to-r from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-600 rounded-full h-2.5 overflow-hidden shadow-inner">
             <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent rounded-full"></div>
-            <div
+            <div 
               className={`relative h-2.5 rounded-full ${getColorClasses()} transition-all duration-700 ease-out shadow-md`}
               style={{ width: `${Math.min(percentage, 100)}%` }}
             >
