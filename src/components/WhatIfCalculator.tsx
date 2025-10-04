@@ -277,26 +277,6 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
                   {calculatorMode === 'miss' ? classesToMiss : classesToAttend}
                 </span>
               </div>
-              <input
-                type="number"
-                min="0"
-                max="999"
-                value={calculatorMode === 'miss' ? classesToMiss : classesToAttend}
-                onChange={(e) => {
-                  const value = Math.max(0, Math.min(999, parseInt(e.target.value) || 0));
-                  if (calculatorMode === 'miss') {
-                    setClassesToMiss(value);
-                  } else {
-                    setClassesToAttend(value);
-                  }
-                }}
-                className={`absolute inset-0 w-full h-full bg-transparent text-transparent caret-transparent focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-xl ${
-                  calculatorMode === 'miss'
-                    ? 'focus:ring-red-500'
-                    : 'focus:ring-green-500'
-                } cursor-text`}
-                style={{ fontSize: '0px' }}
-              </div>
               <button 
                 onClick={() => {
                   if (calculatorMode === 'miss') {
