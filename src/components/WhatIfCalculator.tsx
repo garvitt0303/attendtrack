@@ -268,7 +268,7 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
                 calculatorMode === 'miss'
                   ? 'bg-gradient-to-br from-red-100 to-pink-100 dark:from-red-900/30 dark:to-pink-900/30'
                   : 'bg-gradient-to-br from-green-100 to-emerald-100 dark:from-green-900/30 dark:to-emerald-900/30'
-              }`}>
+              } relative`}>
                 <span className={`text-3xl font-bold bg-gradient-to-r bg-clip-text text-transparent ${
                   calculatorMode === 'miss'
                     ? 'from-red-600 to-pink-600'
@@ -276,6 +276,34 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
                 }`}>
                   {calculatorMode === 'miss' ? classesToMiss : classesToAttend}
                 </span>
+              <input
+                type="number"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                min="0"
+                max="999"
+                value={calculatorMode === 'miss' ? classesToMiss : classesToAttend}
+                onChange={(e) => {
+                  const value = Math.max(0, Math.min(999, parseInt(e.target.value) || 0));
+                  if (calculatorMode === 'miss') {
+                    setClassesToMiss(value);
+                  } else {
+                    setClassesToAttend(value);
+                  }
+                }}
+                className={`absolute inset-0 w-full h-full bg-transparent text-transparent caret-transparent focus:outline-none focus:ring-2 focus:ring-offset-1 rounded-xl ${
+                  calculatorMode === 'miss'
+                    ? 'focus:ring-red-500'
+                    : 'focus:ring-green-500'
+                } cursor-text touch-manipulation`}
+                style={{ 
+                  fontSize: '16px',
+                  color: 'transparent',
+                  caretColor: 'transparent',
+                  WebkitAppearance: 'none',
+                  MozAppearance: 'textfield'
+                }}
+              />
               </div>
               <button 
                 onClick={() => {
