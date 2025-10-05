@@ -87,23 +87,23 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-all duration-300">
       {/* Header */}
-      <div className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-700 dark:to-purple-700 shadow-lg">
         <div className="max-w-md mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
+              <h1 className="text-2xl font-bold text-white tracking-tight">
                 AttendTrack
               </h1>
-              <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">Professional attendance tracking</p>
+              <p className="text-sm text-indigo-100 font-medium">Professional attendance tracking</p>
             </div>
             <button
               onClick={toggleDarkMode}
-              className="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors duration-200"
+              className="p-2 rounded-lg bg-white/20 hover:bg-white/30 transition-colors duration-200"
             >
               {isDarkMode ? (
-                <Sun className="w-5 h-5 text-yellow-500" />
+                <Sun className="w-5 h-5 text-yellow-300" />
               ) : (
-                <Moon className="w-5 h-5 text-gray-600" />
+                <Moon className="w-5 h-5 text-white" />
               )}
             </button>
           </div>
@@ -114,23 +114,23 @@ function App() {
       <div className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ease-out ${
         showStickyStats ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
       }`}>
-        <div className="bg-white dark:bg-gray-800 shadow-lg border-b border-gray-200 dark:border-gray-700">
+        <div className="bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-700 dark:to-purple-700 shadow-lg">
           <div className="max-w-md mx-auto px-4 py-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex items-center gap-1.5 bg-blue-50 dark:bg-blue-900/20 rounded-lg px-2 py-1">
-                  <BarChart3 className="w-3 h-3 text-blue-600 dark:text-blue-400" />
-                  <span className="text-blue-900 dark:text-blue-100 font-bold text-sm">{stats.overallPercentage}%</span>
+                <div className="flex items-center gap-1.5 bg-white/20 rounded-lg px-2 py-1">
+                  <BarChart3 className="w-3 h-3 text-white" />
+                  <span className="text-white font-bold text-sm">{stats.overallPercentage}%</span>
                 </div>
-                <div className="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-700 rounded-lg px-2 py-1">
-                  <Target className="w-3 h-3 text-gray-600 dark:text-gray-400" />
-                  <span className="text-gray-900 dark:text-gray-100 font-bold text-xs">
+                <div className="flex items-center gap-1.5 bg-white/15 rounded-lg px-2 py-1">
+                  <Target className="w-3 h-3 text-white/80" />
+                  <span className="text-white font-bold text-xs">
                     {stats.overallPercentage < 75 ? `${stats.calculations.classesToReach75} needed` : `${stats.calculations.canSafelyMiss} safe`}
                   </span>
                 </div>
               </div>
-              <div className="bg-gray-100 dark:bg-gray-700 rounded-lg px-2 py-1">
-                <span className="text-gray-900 dark:text-gray-100 font-bold text-xs">
+              <div className="bg-white/15 rounded-lg px-2 py-1">
+                <span className="text-white font-bold text-xs">
                   {stats.calculations.totalAttended}/{stats.calculations.totalClasses}
                 </span>
               </div>
@@ -139,7 +139,7 @@ function App() {
         </div>
       </div>
       {/* Main Content */}
-      <div className="max-w-md mx-auto p-4 pb-24">
+      <div className="max-w-md mx-auto p-4 pb-24 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 min-h-screen">
         {/* Overview Card */}
         <AttendanceOverview stats={stats} />
 
@@ -158,7 +158,7 @@ function App() {
 
         {subjects.length === 0 && (
           <div className="bg-white dark:bg-gray-800 rounded-lg p-8 text-center shadow-sm border border-gray-200 dark:border-gray-700">
-              <div className="text-gray-400 dark:text-gray-500 mb-4">
+              <div className="text-indigo-300 dark:text-indigo-400 mb-4">
                 <Plus className="w-12 h-12 mx-auto" />
               </div>
               <p className="text-gray-900 dark:text-gray-100 mb-2 font-semibold">No subjects added yet</p>
@@ -167,11 +167,11 @@ function App() {
         )}
 
         {/* Action Buttons */}
-        <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 p-4 shadow-lg">
+        <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 p-4 shadow-2xl backdrop-blur-sm">
           <div className="max-w-md mx-auto flex gap-3">
             <button
               onClick={() => setCurrentView('add-subject')}
-              className="flex-1 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors duration-200 text-sm"
+              className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 rounded-lg font-semibold transition-all duration-200 text-sm shadow-lg hover:shadow-xl transform hover:scale-105"
             >
               <Plus className="w-4 h-4" />
               Add Subject
@@ -179,13 +179,13 @@ function App() {
             <div className="flex gap-2 flex-1">
               <button
                 onClick={() => setCurrentView('what-if')}
-                className="flex-1 flex items-center justify-center gap-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 py-3 rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 text-xs"
+                className="flex-1 flex items-center justify-center gap-1 border-2 border-indigo-300 dark:border-indigo-500 text-indigo-700 dark:text-indigo-300 py-3 rounded-lg font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all duration-200 text-xs hover:border-indigo-400 dark:hover:border-indigo-400"
               >
                 What If?
               </button>
               <button
               onClick={() => setCurrentView('history')}
-                className="flex-1 flex items-center justify-center gap-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 py-3 rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 text-xs"
+                className="flex-1 flex items-center justify-center gap-1 border-2 border-purple-300 dark:border-purple-500 text-purple-700 dark:text-purple-300 py-3 rounded-lg font-semibold hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 text-xs hover:border-purple-400 dark:hover:border-purple-400"
             >
               <Calendar className="w-4 h-4" />
               History

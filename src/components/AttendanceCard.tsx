@@ -17,19 +17,19 @@ export function AttendanceCard({ subject, onMarkPresent, onMarkAbsent, onClick }
   const percentage = totalClassPoints > 0 ? Math.round((totalAttendedPoints / totalClassPoints) * 10000) / 100 : 0;
   
   const getColorClasses = () => {
-    if (percentage >= 75) return 'bg-green-500';
-    if (percentage >= 60) return 'bg-orange-500';
-    return 'bg-red-500';
+    if (percentage >= 75) return 'bg-gradient-to-r from-emerald-500 to-green-500';
+    if (percentage >= 60) return 'bg-gradient-to-r from-amber-500 to-orange-500';
+    return 'bg-gradient-to-r from-rose-500 to-red-500';
   };
 
   const getStatusIcon = () => {
-    if (percentage >= 75) return <Check className="w-4 h-4 text-white bg-green-500 rounded-full p-0.5" />;
+    if (percentage >= 75) return <Check className="w-4 h-4 text-white bg-emerald-500 rounded-full p-0.5" />;
     if (percentage >= 60) return null;
-    return <X className="w-4 h-4 text-white bg-red-500 rounded-full p-0.5" />;
+    return <X className="w-4 h-4 text-white bg-rose-500 rounded-full p-0.5" />;
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 hover:shadow-md transition-shadow duration-200">
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-4 hover:shadow-lg transition-all duration-200 hover:scale-[1.02]">
       <div className="flex items-center justify-between mb-2">
         <button 
           onClick={onClick}
@@ -49,7 +49,7 @@ export function AttendanceCard({ subject, onMarkPresent, onMarkAbsent, onClick }
             <span className="text-base font-bold text-gray-900 dark:text-gray-100">{percentage}%</span>
             <span className="text-xs opacity-75">out of {subject.classesHeld} classes</span>
           </div>
-          <div className="relative w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+          <div className="relative w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 shadow-inner">
             <div 
               className={`h-2.5 rounded-full ${getColorClasses()} transition-all duration-300`}
               style={{ width: `${Math.min(percentage, 100)}%` }}
@@ -67,7 +67,7 @@ export function AttendanceCard({ subject, onMarkPresent, onMarkAbsent, onClick }
             e.stopPropagation();
             onMarkAbsent();
           }}
-          className="flex-1 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 py-2.5 px-3 rounded-lg font-medium text-sm hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors duration-200 border border-red-200 dark:border-red-700"
+          className="flex-1 bg-gradient-to-r from-rose-50 to-red-50 dark:from-red-900/20 dark:to-rose-900/20 text-red-700 dark:text-red-400 py-2.5 px-3 rounded-lg font-medium text-sm hover:from-rose-100 hover:to-red-100 dark:hover:from-red-900/30 dark:hover:to-rose-900/30 transition-all duration-200 border-2 border-red-200 dark:border-red-700 hover:border-red-300 dark:hover:border-red-600 hover:shadow-md"
         >
           Mark Absent
         </button>
@@ -76,7 +76,7 @@ export function AttendanceCard({ subject, onMarkPresent, onMarkAbsent, onClick }
             e.stopPropagation();
             onMarkPresent();
           }}
-          className="flex-1 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 py-2.5 px-3 rounded-lg font-medium text-sm hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors duration-200 border border-green-200 dark:border-green-700"
+          className="flex-1 bg-gradient-to-r from-emerald-50 to-green-50 dark:from-green-900/20 dark:to-emerald-900/20 text-green-700 dark:text-green-400 py-2.5 px-3 rounded-lg font-medium text-sm hover:from-emerald-100 hover:to-green-100 dark:hover:from-green-900/30 dark:hover:to-emerald-900/30 transition-all duration-200 border-2 border-green-200 dark:border-green-700 hover:border-green-300 dark:hover:border-green-600 hover:shadow-md"
         >
           Mark Present
         </button>

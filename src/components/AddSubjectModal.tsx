@@ -37,8 +37,8 @@ export function AddSubjectModal({ onAdd, onClose }: AddSubjectModalProps) {
         {step === 'name' ? (
           <>
             <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">Add New Subject</h2>
-              <button onClick={onClose} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-300 hover:scale-110 active:scale-95">
+              <h2 className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Add New Subject</h2>
+              <button onClick={onClose} className="p-2 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/20 transition-all duration-300 hover:scale-110 active:scale-95">
                 <X className="w-5 h-5 text-gray-400 dark:text-gray-500" />
               </button>
             </div>
@@ -49,7 +49,7 @@ export function AddSubjectModal({ onAdd, onClose }: AddSubjectModalProps) {
                   type="text"
                   value={subjectName}
                   onChange={(e) => setSubjectName(e.target.value)}
-                  className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200"
+                  className="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200"
                   placeholder="Enter subject name"
                   autoFocus
                 />
@@ -58,14 +58,14 @@ export function AddSubjectModal({ onAdd, onClose }: AddSubjectModalProps) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="flex-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 py-3 rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200"
+                  className="flex-1 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 py-3 rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={!subjectName.trim()}
-                  className="flex-1 bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-700 text-white py-3 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+                  className="flex-1 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-md hover:shadow-lg"
                 >
                   Next
                 </button>
@@ -75,11 +75,11 @@ export function AddSubjectModal({ onAdd, onClose }: AddSubjectModalProps) {
         ) : (
           <>
             <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
-              <button onClick={() => setStep('name')} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">
-                <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+              <button onClick={() => setStep('name')} className="p-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/20 transition-colors duration-200">
+                <ArrowLeft className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
               </button>
               <h2 className="text-lg font-bold text-gray-900 dark:text-white">Classes happened already?</h2>
-              <button onClick={handleSkip} className="text-blue-600 dark:text-blue-400 font-semibold px-2 py-1 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors duration-200 text-sm">
+              <button onClick={handleSkip} className="text-indigo-600 dark:text-indigo-400 font-semibold px-2 py-1 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors duration-200 text-sm">
                 Skip
               </button>
             </div>
@@ -117,26 +117,26 @@ export function AddSubjectModal({ onAdd, onClose }: AddSubjectModalProps) {
                   <div className="flex items-center justify-center gap-6">
                     <button 
                       type="button"
-                      onClick={() => setClassesAttended(Math.max(0, Math.min(classesAttended - 1, classesHeld)))}
-                      className="w-10 h-10 rounded-full border border-gray-300 dark:border-gray-600 flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200"
-                    >
-                      <Minus className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                    </button>
-                    <span className="text-3xl font-bold text-gray-900 dark:text-gray-100">{Math.min(classesAttended, classesHeld)}</span>
+                    className="w-12 h-12 rounded-lg border-2 border-blue-300 dark:border-blue-600 flex items-center justify-center hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors duration-200"
+                      className="w-10 h-10 rounded-full border-2 border-emerald-300 dark:border-emerald-600 flex items-center justify-center hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors duration-200"
+                    <Minus className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                      <Minus className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <div className="bg-gradient-to-r from-blue-100 to-indigo-100 dark:from-blue-900/30 dark:to-indigo-900/30 rounded-lg px-6 py-3 border-2 border-blue-200 dark:border-blue-700">
+                    <span className="text-3xl font-bold text-emerald-600 dark:text-emerald-400">{Math.min(classesAttended, classesHeld)}</span>
                     <button 
                       type="button"
                       onClick={() => setClassesAttended(Math.min(classesAttended + 1, classesHeld))}
-                      className="w-10 h-10 rounded-full border border-gray-300 dark:border-gray-600 flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200"
-                    >
-                      <Plus className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                    </button>
+                      className="w-10 h-10 rounded-full border-2 border-emerald-300 dark:border-emerald-600 flex items-center justify-center hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors duration-200"
+                    className="w-12 h-12 rounded-lg border-2 border-blue-300 dark:border-blue-600 flex items-center justify-center hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors duration-200"
+                      <Plus className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <Plus className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                   </div>
                 </div>
               </div>
 
               <button
                 onClick={handleSubmit}
-                className="w-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-700 text-white py-4 rounded-lg font-semibold mt-6 transition-colors duration-200"
+                className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-4 rounded-lg font-semibold mt-6 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
               >
                 Add Subject
               </button>

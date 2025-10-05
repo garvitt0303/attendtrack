@@ -69,26 +69,26 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <div className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-700 dark:to-purple-700 shadow-lg">
         <div className="flex items-center justify-between p-3">
           <div className="flex items-center">
-            <button onClick={onClose} className="mr-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">
-              <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+            <button onClick={onClose} className="mr-3 p-2 rounded-lg hover:bg-white/20 transition-colors duration-200">
+              <ArrowLeft className="w-5 h-5 text-white" />
             </button>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">History</h1>
+            <h1 className="text-xl font-bold text-white">History</h1>
           </div>
           <div className="flex items-center gap-1.5">
             {selectedDate && (
               <button
                 onClick={clearDateFilter}
-                className="p-1.5 rounded-lg bg-red-100 dark:bg-red-900/30 hover:bg-red-200 dark:hover:bg-red-900/50 hover:scale-110 active:scale-95 transition-all duration-300"
+                className="p-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 hover:scale-110 active:scale-95 transition-all duration-300"
               >
-                <X className="w-4 h-4 text-red-600 dark:text-red-400" />
+                <X className="w-4 h-4 text-white" />
               </button>
             )}
             <button
               onClick={() => setShowDatePicker(!showDatePicker)}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg text-xs font-semibold transition-colors duration-200"
+              className="bg-white/20 hover:bg-white/30 text-white px-3 py-2 rounded-lg text-xs font-semibold transition-colors duration-200 backdrop-blur-sm"
             >
               {selectedDate ? new Date(selectedDate).toLocaleDateString() : new Date().toLocaleDateString()}
             </button>
@@ -108,7 +108,7 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
                 max={today}
                 value={selectedDate}
                 onChange={(e) => handleDateSelect(e.target.value)}
-                className="w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 text-sm"
+                className="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200 text-sm"
               />
             </div>
             <div className="space-y-1">
@@ -117,7 +117,7 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
                 <button
                   key={dateKey}
                   onClick={() => handleQuickSelect(dateKey)}
-                  className="block w-full text-left px-3 py-2 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors duration-200"
+                  className="block w-full text-left px-3 py-2 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded-lg transition-colors duration-200"
                 >
                   {new Date(dateKey).toLocaleDateString('en-US', { 
                     weekday: 'short', 
@@ -137,10 +137,10 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
 
       <div className="p-4">
         {selectedDate && (
-          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg p-4 mb-4">
+          <div className="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 border-2 border-indigo-200 dark:border-indigo-700 rounded-lg p-4 mb-4 shadow-md">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-blue-800 dark:text-blue-300 font-bold text-base">
+                <p className="text-indigo-800 dark:text-indigo-300 font-bold text-base">
                   Showing records for {new Date(selectedDate).toLocaleDateString('en-US', { 
                     weekday: 'long', 
                     year: 'numeric', 
@@ -148,7 +148,7 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
                     day: 'numeric' 
                   })}
                 </p>
-                <p className="text-sm text-blue-600 dark:text-blue-400 font-semibold">
+                <p className="text-sm text-indigo-600 dark:text-indigo-400 font-semibold">
                   {filteredRecords.length} record{filteredRecords.length !== 1 ? 's' : ''} found
                 </p>
               </div>
@@ -157,8 +157,8 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
         )}
 
         {filteredRecords.length === 0 ? (
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-8 text-center shadow-sm border border-gray-200 dark:border-gray-700">
-              <Calendar className="w-12 h-12 text-gray-400 dark:text-gray-500 mx-auto mb-4" />
+          <div className="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 rounded-lg p-8 text-center shadow-lg border-2 border-indigo-200 dark:border-indigo-700">
+              <Calendar className="w-12 h-12 text-indigo-400 dark:text-indigo-500 mx-auto mb-4" />
               <p className="text-gray-700 dark:text-gray-300 font-semibold mb-1">
               {selectedDate ? 'No attendance records for this date' : 'No attendance records yet'}
               </p>
@@ -169,7 +169,7 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
         ) : (
           <div className="space-y-4">
             {filteredSortedDates.map(dateKey => (
-              <div key={dateKey} className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4 border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow duration-200">
+              <div key={dateKey} className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 border-2 border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-200 hover:scale-[1.01]">
                   <h3 className="font-bold text-base text-gray-900 dark:text-gray-100 mb-3">
                   {new Date(dateKey).toLocaleDateString('en-US', { 
                     weekday: 'long', 
@@ -180,7 +180,7 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
                   </h3>
                   <div className="space-y-2">
                   {filteredGroupedRecords[dateKey].map(record => (
-                    <div key={record.id} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors duration-200">
+                    <div key={record.id} className="flex items-center justify-between p-3 bg-gradient-to-r from-gray-50 to-indigo-50 dark:from-gray-700 dark:to-indigo-900/20 rounded-lg hover:from-gray-100 hover:to-indigo-100 dark:hover:from-gray-600 dark:hover:to-indigo-900/30 transition-all duration-200 border border-gray-200 dark:border-gray-600">
                       <span className="font-semibold text-gray-900 dark:text-gray-100 text-sm">{record.subjectName}</span>
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">
@@ -191,8 +191,8 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
                         </span>
                         <span className={`px-3 py-1 rounded-full text-xs font-bold shadow-sm ${
                         record.status === 'present' 
-                          ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' 
-                          : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400'
+                          ? 'bg-gradient-to-r from-emerald-100 to-green-100 dark:from-emerald-900/30 dark:to-green-900/30 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-600' 
+                          : 'bg-gradient-to-r from-rose-100 to-red-100 dark:from-rose-900/30 dark:to-red-900/30 text-rose-700 dark:text-rose-400 border border-rose-300 dark:border-rose-600'
                       }`}>
                         {record.status === 'present' ? 'Present' : 'Absent'}
                         </span>
