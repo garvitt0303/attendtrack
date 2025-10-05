@@ -152,18 +152,18 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
   if (subjects.length === 0) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-        <div className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+        <div className="bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-700 dark:to-purple-700 shadow-lg">
           <div className="flex items-center p-3">
-            <button onClick={onClose} className="mr-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">
-              <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+            <button onClick={onClose} className="mr-3 p-2 rounded-lg hover:bg-white/20 transition-colors duration-200">
+              <ArrowLeft className="w-5 h-5 text-white" />
             </button>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">What If?</h1>
+            <h1 className="text-xl font-bold text-white">What If?</h1>
           </div>
         </div>
         
         <div className="p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-8 text-center shadow-sm border border-gray-200 dark:border-gray-700">
-              <AlertTriangle className="w-12 h-12 text-red-400 dark:text-red-500 mx-auto mb-4" />
+          <div className="bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 rounded-lg p-8 text-center shadow-lg border-2 border-orange-200 dark:border-orange-700">
+              <AlertTriangle className="w-12 h-12 text-orange-500 dark:text-orange-400 mx-auto mb-4" />
               <p className="text-gray-700 dark:text-gray-300 font-semibold mb-1">No subjects added yet</p>
               <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">Add subjects to use the What If calculator</p>
           </div>
@@ -174,28 +174,28 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <div className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-700 dark:to-purple-700 shadow-lg">
         <div className="flex items-center p-2">
-          <button onClick={onClose} className="mr-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">
-            <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+          <button onClick={onClose} className="mr-3 p-2 rounded-lg hover:bg-white/20 transition-colors duration-200">
+            <ArrowLeft className="w-5 h-5 text-white" />
           </button>
           <div>
-            <h1 className="text-lg font-bold text-gray-900 dark:text-white">What If?</h1>
-            <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">Plan your attendance strategy</p>
+            <h1 className="text-lg font-bold text-white">What If?</h1>
+            <p className="text-xs text-indigo-100 font-medium">Plan your attendance strategy</p>
           </div>
         </div>
       </div>
 
       <div className="p-3">
         {/* Mode Toggle */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-3 mb-3 border border-gray-200 dark:border-gray-700">
-          <div className="flex bg-gray-100 dark:bg-gray-700 rounded-md p-0.5">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-3 mb-3 border-2 border-indigo-200 dark:border-indigo-700">
+          <div className="flex bg-gradient-to-r from-gray-100 to-indigo-100 dark:from-gray-700 dark:to-indigo-900/30 rounded-md p-0.5">
             <button
               onClick={() => setCalculatorMode('miss')}
               className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md font-semibold text-xs transition-all duration-300 ${
                 calculatorMode === 'miss'
-                  ? 'bg-red-500 text-white shadow-sm'
-                  : 'text-gray-600 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400'
+                  ? 'bg-gradient-to-r from-rose-500 to-red-500 text-white shadow-md'
+                  : 'text-gray-600 dark:text-gray-400 hover:text-rose-500 dark:hover:text-rose-400'
               }`}
             >
               <TrendingDown className="w-3 h-3" />
@@ -205,8 +205,8 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
               onClick={() => setCalculatorMode('attend')}
               className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md font-semibold text-xs transition-all duration-300 ${
                 calculatorMode === 'attend'
-                  ? 'bg-green-500 text-white shadow-sm'
-                  : 'text-gray-600 dark:text-gray-400 hover:text-green-500 dark:hover:text-green-400'
+                  ? 'bg-gradient-to-r from-emerald-500 to-green-500 text-white shadow-md'
+                  : 'text-gray-600 dark:text-gray-400 hover:text-emerald-500 dark:hover:text-emerald-400'
               }`}
             >
               <TrendingUp className="w-3 h-3" />
@@ -216,7 +216,7 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
         </div>
 
         {/* Classes Selector */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4 mb-4 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-4 mb-4 border-2 border-purple-200 dark:border-purple-700">
             <p className="text-gray-700 dark:text-gray-300 mb-3 font-semibold text-center text-sm">
               {calculatorMode === 'miss' ? 'Classes to Miss' : 'Classes to Attend'}
             </p>
@@ -238,25 +238,25 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
                 }}
                 className={`w-10 h-10 rounded-lg border flex items-center justify-center transition-colors duration-200 ${
                   calculatorMode === 'miss'
-                    ? 'border-red-500 dark:border-red-400 hover:bg-red-50 dark:hover:bg-red-900/20'
-                    : 'border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    ? 'border-2 border-rose-500 dark:border-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20'
+                    : 'border-2 border-emerald-500 dark:border-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20'
                 }`}
               >
                 <Minus className={`w-4 h-4 ${
                   calculatorMode === 'miss' 
-                    ? 'text-red-500 dark:text-red-400' 
-                    : 'text-gray-600 dark:text-gray-400'
+                    ? 'text-rose-500 dark:text-rose-400' 
+                    : 'text-emerald-600 dark:text-emerald-400'
                 }`} />
               </button>
               <div className={`rounded-lg px-8 py-4 ${
                 calculatorMode === 'miss'
-                  ? 'bg-red-50 dark:bg-red-900/20'
-                  : 'bg-green-50 dark:bg-green-900/20'
+                  ? 'bg-gradient-to-r from-rose-50 to-red-50 dark:from-rose-900/20 dark:to-red-900/20 border-2 border-rose-200 dark:border-rose-700'
+                  : 'bg-gradient-to-r from-emerald-50 to-green-50 dark:from-emerald-900/20 dark:to-green-900/20 border-2 border-emerald-200 dark:border-emerald-700'
               } relative`}>
                 <span className={`text-3xl font-bold ${
                   calculatorMode === 'miss'
-                    ? 'text-red-600 dark:text-red-400'
-                    : 'text-green-600 dark:text-green-400'
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : 'text-emerald-600 dark:text-emerald-400'
                 }`}>
                   {calculatorMode === 'miss' ? classesToMiss : classesToAttend}
                 </span>
@@ -299,14 +299,14 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
                 }}
                 className={`w-10 h-10 rounded-lg border flex items-center justify-center transition-colors duration-200 ${
                   calculatorMode === 'miss'
-                    ? 'border-red-500 dark:border-red-400 hover:bg-red-50 dark:hover:bg-red-900/20'
-                    : 'border-green-500 dark:border-green-400 hover:bg-green-50 dark:hover:bg-green-900/20'
+                    ? 'border-2 border-rose-500 dark:border-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20'
+                    : 'border-2 border-emerald-500 dark:border-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20'
                 }`}
               >
                 <Plus className={`w-4 h-4 ${
                   calculatorMode === 'miss' 
-                    ? 'text-red-500 dark:text-red-400' 
-                    : 'text-green-500 dark:text-green-400'
+                    ? 'text-rose-500 dark:text-rose-400' 
+                    : 'text-emerald-500 dark:text-emerald-400'
                 }`} />
               </button>
             </div>
@@ -315,11 +315,11 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
         {/* Comparison Cards */}
         <div className="grid grid-cols-2 gap-3 mb-4">
           {/* Current Attendance */}
-          <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-700 rounded-lg p-3 shadow-sm">
+          <div className="bg-gradient-to-br from-emerald-50 to-green-50 dark:from-emerald-900/20 dark:to-green-900/20 border-2 border-emerald-200 dark:border-emerald-700 rounded-lg p-3 shadow-md">
             <div className="text-center">
-              <p className="text-green-800 dark:text-green-300 font-bold text-xs mb-1">Current</p>
-              <p className="text-2xl font-bold text-green-600 dark:text-green-400 mb-0.5">{whatIfData.currentPercentage}%</p>
-              <p className="text-xs text-green-600/80 dark:text-green-400/80 font-medium leading-tight">
+              <p className="text-emerald-800 dark:text-emerald-300 font-bold text-xs mb-1">Current</p>
+              <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mb-0.5">{whatIfData.currentPercentage}%</p>
+              <p className="text-xs text-emerald-600/80 dark:text-emerald-400/80 font-medium leading-tight">
                 {whatIfData.currentAttended}/{whatIfData.currentTotal} classes
               </p>
             </div>
@@ -328,9 +328,9 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
           {/* After Missing */}
           <div className={`bg-gray-50 dark:bg-gray-800 border ${
             calculatorMode === 'miss' 
-              ? 'border-orange-200 dark:border-orange-700' 
-              : 'border-blue-200 dark:border-blue-700'
-          } rounded-lg p-3 shadow-sm`}>
+              ? 'border-2 border-orange-200 dark:border-orange-700 bg-gradient-to-br from-orange-50 to-amber-50 dark:from-orange-900/20 dark:to-amber-900/20' 
+              : 'border-2 border-blue-200 dark:border-blue-700 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20'
+          } rounded-lg p-3 shadow-md`}>
             <div className="text-center">
               <p className={`font-bold text-xs mb-1 ${
                 calculatorMode === 'miss'
@@ -348,11 +348,11 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
         </div>
 
         {/* Impact Summary */}
-        <div className={`bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4 border ${
+        <div className={`bg-white dark:bg-gray-800 rounded-lg shadow-lg p-4 border-2 ${
           calculatorMode === 'miss' 
-            ? 'border-red-200 dark:border-red-700' 
-            : 'border-blue-200 dark:border-blue-700'
-        } hover:shadow-md transition-shadow duration-200`}>
+            ? 'border-rose-200 dark:border-rose-700' 
+            : 'border-emerald-200 dark:border-emerald-700'
+        } hover:shadow-xl transition-all duration-200 hover:scale-[1.02]`}>
           <div className="text-center">
             <div className="flex items-center justify-center gap-1.5 mb-2">
               {calculatorMode === 'miss' ? (
@@ -364,7 +364,7 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
                 {calculatorMode === 'miss' ? 'Your attendance will drop by' : 'Your attendance will increase by'}
               </p>
             </div>
-            <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+            <div className="bg-gradient-to-r from-gray-50 to-indigo-50 dark:from-gray-700 dark:to-indigo-900/20 rounded-lg p-3 border border-gray-200 dark:border-gray-600">
               <p className={`text-3xl font-bold mb-1 ${getImpactColor()}`}>
                 {calculatorMode === 'miss' 
                   ? (whatIfData.percentageDrop || 0).toFixed(2)
@@ -400,7 +400,7 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
             
             {/* Warning messages */}
             {calculatorMode === 'miss' && whatIfData.newPercentage < 75 && whatIfData.currentPercentage >= 75 && (
-              <div className="mt-3 p-2 bg-red-100 dark:bg-red-900/30 border border-red-300 dark:border-red-700 rounded-md">
+              <div className="mt-3 p-2 bg-gradient-to-r from-red-100 to-rose-100 dark:from-red-900/30 dark:to-rose-900/30 border-2 border-red-300 dark:border-red-700 rounded-md shadow-sm">
                 <p className="text-red-800 dark:text-red-300 font-semibold text-xs flex items-center gap-1.5">
                   <AlertTriangle className="w-3 h-3" />
                   Warning: You'll drop below 75% attendance!
@@ -409,7 +409,7 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
             )}
             
             {calculatorMode === 'miss' && whatIfData.newPercentage < 60 && (
-              <div className="mt-3 p-2 bg-red-200 dark:bg-red-900/50 border border-red-400 dark:border-red-600 rounded-md">
+              <div className="mt-3 p-2 bg-gradient-to-r from-red-200 to-rose-200 dark:from-red-900/50 dark:to-rose-900/50 border-2 border-red-400 dark:border-red-600 rounded-md shadow-md">
                 <p className="text-red-900 dark:text-red-200 font-bold text-xs flex items-center gap-1.5">
                   <AlertTriangle className="w-3 h-3" />
                   Critical: Attendance will be dangerously low!
@@ -419,7 +419,7 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
 
             {/* Success messages for attendance boost */}
             {calculatorMode === 'attend' && whatIfData.newPercentage >= 75 && whatIfData.currentPercentage < 75 && (
-              <div className="mt-3 p-2 bg-blue-100 dark:bg-blue-900/30 border border-blue-300 dark:border-blue-700 rounded-md">
+              <div className="mt-3 p-2 bg-gradient-to-r from-blue-100 to-indigo-100 dark:from-blue-900/30 dark:to-indigo-900/30 border-2 border-blue-300 dark:border-blue-700 rounded-md shadow-sm">
                 <p className="text-blue-800 dark:text-blue-300 font-semibold text-xs flex items-center gap-1.5">
                   <TrendingUp className="w-3 h-3" />
                   Great! You'll reach the 75% attendance target!
@@ -428,7 +428,7 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
             )}
 
             {calculatorMode === 'attend' && whatIfData.newPercentage >= 85 && (
-              <div className="mt-3 p-2 bg-indigo-100 dark:bg-indigo-900/30 border border-indigo-300 dark:border-indigo-700 rounded-md">
+              <div className="mt-3 p-2 bg-gradient-to-r from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 border-2 border-indigo-300 dark:border-indigo-700 rounded-md shadow-md">
                 <p className="text-indigo-800 dark:text-indigo-300 font-bold text-xs flex items-center gap-1.5">
                   <TrendingUp className="w-3 h-3" />
                   Excellent! You'll achieve outstanding attendance!
