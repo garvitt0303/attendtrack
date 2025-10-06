@@ -1,1 +1,93 @@
-{"code":"rate-limited","message":"You have hit the rate limit. Please upgrade to keep chatting.","providerLimitHit":false,"isRetryable":true}
+import React, { useState } from 'react';
+import { X, Plus } from 'lucide-react';
+
+interface AddSubjectModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onAdd: (subject: { name: string; requiredAttendance: number }) => void;
+}
+
+export default function AddSubjectModal({ isOpen, onClose, onAdd }: AddSubjectModalProps) {
+  const [name, setName] = useState('');
+  const [requiredAttendance, setRequiredAttendance] = useState(75);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (name.trim()) {
+      onAdd({ name: name.trim(), requiredAttendance });
+      setName('');
+      setRequiredAttendance(75);
+      onClose();
+    }
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 w-full max-w-md shadow-2xl border-2 border-indigo-200 dark:border-indigo-700">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+            Add New Subject
+          </h2>
+          <button
+            onClick={onClose}
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+          >
+            <X className="w-5 h-5 text-gray-500" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label htmlFor="subject-name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Subject Name
+            </label>
+            <input
+              id="subject-name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Enter subject name"
+              className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:text-white transition-colors"
+              required
+            />
+          </div>
+
+          <div>
+            <label htmlFor="required-attendance" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Required Attendance (%)
+            </label>
+            <input
+              id="required-attendance"
+              type="number"
+              min="0"
+              max="100"
+              value={requiredAttendance}
+              onChange={(e) => setRequiredAttendance(Number(e.target.value))}
+              className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:text-white transition-colors"
+              required
+            />
+          </div>
+
+          <div className="flex gap-3 pt-4">
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex-1 px-4 py-3 border-2 border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700 transition-colors font-medium"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="flex-1 px-4 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-lg hover:from-indigo-700 hover:to-purple-700 hover:scale-105 transition-all duration-200 font-medium shadow-lg flex items-center justify-center gap-2"
+            >
+              <Plus className="w-4 h-4" />
+              Add Subject
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
