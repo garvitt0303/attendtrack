@@ -108,7 +108,7 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
                 max={today}
                 value={selectedDate}
                 onChange={(e) => handleDateSelect(e.target.value)}
-               placeholder="mm/dd/yyyy"
+               placeholder="dd/mm/yyyy"
                 className="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200 text-base md:text-sm min-h-[44px] touch-manipulation"
                 style={{ fontSize: '16px' }}
               />
