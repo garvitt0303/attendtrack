@@ -6,7 +6,7 @@ import { AttendanceOverview } from './components/AttendanceOverview';
 import { AttendanceCard } from './components/AttendanceCard';
 import { SubjectDetails } from './components/SubjectDetails';
 import { AttendanceHistory } from './components/AttendanceHistory';
-import { AddSubjectModal } from './components/AddSubjectModal';
+import AddSubjectModal from './components/AddSubjectModal';
 import { WhatIfCalculator } from './components/WhatIfCalculator';
 import type { Subject } from './types';
 
