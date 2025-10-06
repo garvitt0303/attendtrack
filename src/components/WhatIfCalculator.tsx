@@ -275,7 +275,7 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
                     setClassesToAttend(value);
                   }
                 }}
-                className={`absolute inset-0 w-full h-full bg-transparent text-transparent caret-transparent focus:outline-none focus:ring-2 focus:ring-offset-1 rounded-lg ${
+                className={`absolute inset-0 w-full h-full bg-transparent text-transparent caret-transparent focus:outline-none focus:ring-2 focus:ring-offset-1 rounded-lg touch-manipulation ${
                   calculatorMode === 'miss'
                     ? 'focus:ring-red-500'
                     : 'focus:ring-green-500'

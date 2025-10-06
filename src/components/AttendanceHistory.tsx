@@ -98,7 +98,7 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
         
         {/* Date Picker Dropdown */}
         {showDatePicker && (
-          <div className="absolute right-3 top-14 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl p-4 z-10">
+          <div className="fixed inset-x-4 top-16 md:absolute md:right-3 md:top-14 md:inset-x-auto md:w-64 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl p-4 z-50">
             <div className="mb-2">
               <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-2">
                 Select Date
@@ -108,7 +108,8 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
                 max={today}
                 value={selectedDate}
                 onChange={(e) => handleDateSelect(e.target.value)}
-                className="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200 text-sm"
+                className="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200 text-base md:text-sm min-h-[44px] touch-manipulation"
+                style={{ fontSize: '16px' }}
               />
             </div>
             <div className="space-y-1">
@@ -117,7 +118,7 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
                 <button
                   key={dateKey}
                   onClick={() => handleQuickSelect(dateKey)}
-                  className="block w-full text-left px-3 py-2 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded-lg transition-colors duration-200"
+                  className="block w-full text-left px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded-lg transition-colors duration-200 min-h-[44px] touch-manipulation"
                 >
                   {new Date(dateKey).toLocaleDateString('en-US', { 
                     weekday: 'short', 
@@ -127,7 +128,7 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
                 </button>
               ))}
               {sortedDates.length === 0 && (
-                <p className="text-xs text-gray-400 dark:text-gray-500 italic font-medium">
+                <p className="text-sm text-gray-400 dark:text-gray-500 italic font-medium py-2">
                   No attendance records yet
                 </p>
               )}

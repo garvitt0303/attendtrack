@@ -67,7 +67,8 @@ export function SubjectDetails({ subject, onClose, onUpdate, onDelete }: Subject
               type="text"
               value={localSubject.name}
               onChange={(e) => setLocalSubject({ ...localSubject, name: e.target.value })}
-              className="w-full text-lg font-bold border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200"
+              className="w-full text-lg font-bold border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200 min-h-[44px] touch-manipulation"
+              style={{ fontSize: '16px' }}
             />
           </div>
 

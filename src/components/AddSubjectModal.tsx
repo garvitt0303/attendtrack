@@ -49,7 +49,8 @@ export default function AddSubjectModal({ isOpen, onClose, onAdd }: AddSubjectMo
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Enter subject name"
-              className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:text-white transition-colors"
+              className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:text-white transition-colors text-base min-h-[44px] touch-manipulation"
+              style={{ fontSize: '16px' }}
               required
             />
           </div>
