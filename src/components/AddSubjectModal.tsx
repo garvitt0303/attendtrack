@@ -61,9 +61,21 @@ export default function AddSubjectModal({ onClose, onAdd }: AddSubjectModalProps
             <input
               id="classes-held"
               type="number"
+              inputMode="numeric"
+              pattern="[0-9]*"
               min="0"
               value={classesHeld}
-              onChange={(e) => setClassesHeld(Math.max(0, Number(e.target.value)))}
+              onChange={(e) => {
+                const value = e.target.value;
+                if (value === '' || value === '0') {
+                  setClassesHeld(0);
+                } else {
+                  const numValue = parseInt(value, 10);
+                  if (!isNaN(numValue) && numValue >= 0) {
+                    setClassesHeld(numValue);
+                  }
+                }
+              }}
               className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:text-white transition-colors text-base min-h-[44px] touch-manipulation"
               style={{ fontSize: '16px' }}
               required
@@ -77,10 +89,22 @@ export default function AddSubjectModal({ onClose, onAdd }: AddSubjectModalProps
             <input
               id="classes-attended"
               type="number"
+              inputMode="numeric"
+              pattern="[0-9]*"
               min="0"
               max={classesHeld}
               value={classesAttended}
-              onChange={(e) => setClassesAttended(Math.max(0, Math.min(classesHeld, Number(e.target.value))))}
+              onChange={(e) => {
+                const value = e.target.value;
+                if (value === '' || value === '0') {
+                  setClassesAttended(0);
+                } else {
+                  const numValue = parseInt(value, 10);
+                  if (!isNaN(numValue) && numValue >= 0) {
+                    setClassesAttended(Math.min(classesHeld, numValue));
+                  }
+                }
+              }}
               className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:text-white transition-colors text-base min-h-[44px] touch-manipulation"
               style={{ fontSize: '16px' }}
               required
