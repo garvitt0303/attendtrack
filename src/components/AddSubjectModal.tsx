@@ -69,10 +69,6 @@ export default function AddSubjectModal({ onClose, onAdd }: AddSubjectModalProps
               required
             />
           </div>
-              className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:text-white transition-colors"
-              required
-            />
-          </div>
 
           <div>
             <label htmlFor="classes-attended" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
@@ -85,6 +81,12 @@ export default function AddSubjectModal({ onClose, onAdd }: AddSubjectModalProps
               max={classesHeld}
               value={classesAttended}
               onChange={(e) => setClassesAttended(Math.max(0, Math.min(classesHeld, Number(e.target.value))))}
+              className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:text-white transition-colors text-base min-h-[44px] touch-manipulation"
+              style={{ fontSize: '16px' }}
+              required
+            />
+          </div>
+
           {classesAttended > classesHeld && (
             <div className="text-red-600 dark:text-red-400 text-sm font-medium">
               Classes attended cannot exceed classes held
