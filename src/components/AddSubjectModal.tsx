@@ -2,26 +2,25 @@ import React, { useState } from 'react';
 import { X, Plus } from 'lucide-react';
 
 interface AddSubjectModalProps {
-  isOpen: boolean;
   onClose: () => void;
-  onAdd: (subject: { name: string; requiredAttendance: number }) => void;
+  onAdd: (name: string, classesHeld: number, classesAttended: number) => void;
 }
 
-export default function AddSubjectModal({ isOpen, onClose, onAdd }: AddSubjectModalProps) {
+export default function AddSubjectModal({ onClose, onAdd }: AddSubjectModalProps) {
   const [name, setName] = useState('');
-  const [requiredAttendance, setRequiredAttendance] = useState(75);
+  const [classesHeld, setClassesHeld] = useState(0);
+  const [classesAttended, setClassesAttended] = useState(0);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (name.trim()) {
-      onAdd({ name: name.trim(), requiredAttendance });
+    if (name.trim() && classesAttended <= classesHeld) {
+      onAdd(name.trim(), classesHeld, classesAttended);
       setName('');
-      setRequiredAttendance(75);
+      setClassesHeld(0);
+      setClassesAttended(0);
       onClose();
     }
   };
-
-  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
@@ -56,20 +55,41 @@ export default function AddSubjectModal({ isOpen, onClose, onAdd }: AddSubjectMo
           </div>
 
           <div>
-            <label htmlFor="required-attendance" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Required Attendance (%)
+            <label htmlFor="classes-held" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Total Classes Held
             </label>
             <input
-              id="required-attendance"
+              id="classes-held"
               type="number"
               min="0"
-              max="100"
-              value={requiredAttendance}
-              onChange={(e) => setRequiredAttendance(Number(e.target.value))}
+              value={classesHeld}
+              onChange={(e) => setClassesHeld(Math.max(0, Number(e.target.value)))}
+              className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:text-white transition-colors text-base min-h-[44px] touch-manipulation"
+              style={{ fontSize: '16px' }}
+              required
+            />
+          </div>
               className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:text-white transition-colors"
               required
             />
           </div>
+
+          <div>
+            <label htmlFor="classes-attended" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Classes Attended
+            </label>
+            <input
+              id="classes-attended"
+              type="number"
+              min="0"
+              max={classesHeld}
+              value={classesAttended}
+              onChange={(e) => setClassesAttended(Math.max(0, Math.min(classesHeld, Number(e.target.value))))}
+          {classesAttended > classesHeld && (
+            <div className="text-red-600 dark:text-red-400 text-sm font-medium">
+              Classes attended cannot exceed classes held
+            </div>
+          )}
 
           <div className="flex gap-3 pt-4">
             <button
@@ -81,7 +101,8 @@ export default function AddSubjectModal({ isOpen, onClose, onAdd }: AddSubjectMo
             </button>
             <button
               type="submit"
-              className="flex-1 px-4 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-lg hover:from-indigo-700 hover:to-purple-700 hover:scale-105 transition-all duration-200 font-medium shadow-lg flex items-center justify-center gap-2"
+              disabled={!name.trim() || classesAttended > classesHeld}
+              className="flex-1 px-4 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-lg hover:from-indigo-700 hover:to-purple-700 hover:scale-105 transition-all duration-200 font-medium shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
             >
               <Plus className="w-4 h-4" />
               Add Subject
