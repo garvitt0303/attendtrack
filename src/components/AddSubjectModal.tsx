@@ -111,5 +111,6 @@ export default function AddSubjectModal({ onClose, onAdd }: AddSubjectModalProps
         </form>
       </div>
     </div>
+  )
   );
 }
