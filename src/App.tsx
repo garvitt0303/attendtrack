@@ -10,7 +10,7 @@ import AddSubjectModal from './components/AddSubjectModal';
 import { WhatIfCalculator } from './components/WhatIfCalculator';
 import type { Subject } from './types';
 
-type View = 'dashboard' | 'subject-details' | 'history' | 'what-if';
+type View = 'dashboard' | 'subject-details' | 'history' | 'add-subject' | 'what-if';
 
 function App() {
   const { subjects, records, stats, addSubject, updateSubject, deleteSubject, markAttendance } = useAttendance();
@@ -51,6 +51,7 @@ function App() {
 
   const handleAddSubject = (name: string, classesHeld: number, classesAttended: number) => {
     addSubject(name, classesHeld, classesAttended);
+    setCurrentView('dashboard');
   };
 
   if (currentView === 'subject-details' && selectedSubject) {
@@ -166,69 +167,29 @@ function App() {
         )}
 
         {/* Action Buttons */}
-        {/* Black Pill Navigation Bar */}
-        <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50">
-          <div className="bg-gray-900 dark:bg-black rounded-full shadow-2xl px-6 py-3 border border-gray-800 dark:border-gray-700">
-            <div className="flex items-center justify-center gap-8">
-              <button
-                onClick={() => setCurrentView('dashboard')}
-                className={`p-3 rounded-full transition-all duration-300 ${
-                  currentView === 'dashboard'
-                    ? 'bg-gradient-to-r from-indigo-500 to-purple-500 shadow-lg transform scale-110'
-                    : 'hover:bg-gray-800 dark:hover:bg-gray-700 hover:scale-105'
-                }`}
-              >
-                <BarChart3 className={`w-6 h-6 transition-all duration-300 ${
-                  currentView === 'dashboard' 
-                    ? 'text-white' 
-                    : 'text-gray-400 hover:text-white'
-                }`} />
-              </button>
-              
-              <button
-                onClick={() => setCurrentView('add-subject')}
-                className={`p-3 rounded-full transition-all duration-300 ${
-                  currentView === 'add-subject'
-                    ? 'bg-gradient-to-r from-indigo-500 to-purple-500 shadow-lg transform scale-110'
-                    : 'hover:bg-gray-800 dark:hover:bg-gray-700 hover:scale-105'
-                }`}
-              >
-                <Plus className={`w-6 h-6 transition-all duration-300 ${
-                  currentView === 'add-subject' 
-                    ? 'text-white' 
-                    : 'text-gray-400 hover:text-white'
-                }`} />
-              </button>
-              
+        <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 p-4 shadow-2xl backdrop-blur-sm">
+          <div className="max-w-md mx-auto flex gap-3">
+            <button
+              onClick={() => setCurrentView('add-subject')}
+              className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 rounded-lg font-semibold transition-all duration-200 text-sm shadow-lg hover:shadow-xl transform hover:scale-105"
+            >
+              <Plus className="w-4 h-4" />
+              Add Subject
+            </button>
+            <div className="flex gap-2 flex-1">
               <button
                 onClick={() => setCurrentView('what-if')}
-                className={`p-3 rounded-full transition-all duration-300 ${
-                  currentView === 'what-if'
-                    ? 'bg-gradient-to-r from-indigo-500 to-purple-500 shadow-lg transform scale-110'
-                    : 'hover:bg-gray-800 dark:hover:bg-gray-700 hover:scale-105'
-                }`}
+                className="flex-1 flex items-center justify-center gap-1 border-2 border-indigo-300 dark:border-indigo-500 text-indigo-700 dark:text-indigo-300 py-3 rounded-lg font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all duration-200 text-xs hover:border-indigo-400 dark:hover:border-indigo-400"
               >
-                <Sparkles className={`w-6 h-6 transition-all duration-300 ${
-                  currentView === 'what-if' 
-                    ? 'text-white' 
-                    : 'text-gray-400 hover:text-white'
-                }`} />
+                What If?
               </button>
-              
               <button
-                onClick={() => setCurrentView('history')}
-                className={`p-3 rounded-full transition-all duration-300 ${
-                  currentView === 'history'
-                    ? 'bg-gradient-to-r from-indigo-500 to-purple-500 shadow-lg transform scale-110'
-                    : 'hover:bg-gray-800 dark:hover:bg-gray-700 hover:scale-105'
-                }`}
-              >
-                <Calendar className={`w-6 h-6 transition-all duration-300 ${
-                  currentView === 'history' 
-                    ? 'text-white' 
-                    : 'text-gray-400 hover:text-white'
-                }`} />
-              </button>
+              onClick={() => setCurrentView('history')}
+                className="flex-1 flex items-center justify-center gap-1 border-2 border-purple-300 dark:border-purple-500 text-purple-700 dark:text-purple-300 py-3 rounded-lg font-semibold hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 text-xs hover:border-purple-400 dark:hover:border-purple-400"
+            >
+              <Calendar className="w-4 h-4" />
+              History
+            </button>
             </div>
           </div>
         </div>

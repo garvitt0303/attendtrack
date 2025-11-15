@@ -435,19 +435,6 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
                 </p>
               </div>
             )}
-
-            {/* Show skip classes info for attend mode when above 75% */}
-            {calculatorMode === 'attend' && whatIfData.newPercentage >= 75 && whatIfData.canSkipAfter75 > 0 && (
-              <div className="mt-3 p-3 bg-gradient-to-r from-emerald-100 to-green-100 dark:from-emerald-900/30 dark:to-green-900/30 border-2 border-emerald-300 dark:border-emerald-700 rounded-md shadow-md">
-                <p className="text-emerald-800 dark:text-emerald-300 font-bold text-xs flex items-center gap-1.5 mb-1">
-                  <TrendingUp className="w-3 h-3" />
-                  Bonus: After attending these classes
-                </p>
-                <p className="text-emerald-700 dark:text-emerald-400 font-semibold text-xs">
-                  You'll be able to skip {whatIfData.canSkipAfter75} classes while staying above 75%
-                </p>
-              </div>
-            )}
           </div>
         </div>
       </div>
