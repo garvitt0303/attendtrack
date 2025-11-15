@@ -10,7 +10,7 @@ import AddSubjectModal from './components/AddSubjectModal';
 import { WhatIfCalculator } from './components/WhatIfCalculator';
 import type { Subject } from './types';
 
-type View = 'dashboard' | 'subject-details' | 'history' | 'add-subject' | 'what-if';
+type View = 'dashboard' | 'subject-details' | 'history' | 'what-if';
 
 function App() {
   const { subjects, records, stats, addSubject, updateSubject, deleteSubject, markAttendance } = useAttendance();
@@ -51,7 +51,6 @@ function App() {
 
   const handleAddSubject = (name: string, classesHeld: number, classesAttended: number) => {
     addSubject(name, classesHeld, classesAttended);
-    setCurrentView('dashboard');
   };
 
   if (currentView === 'subject-details' && selectedSubject) {
@@ -167,29 +166,53 @@ function App() {
         )}
 
         {/* Action Buttons */}
-        <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 p-4 shadow-2xl backdrop-blur-sm">
-          <div className="max-w-md mx-auto flex gap-3">
-            <button
-              onClick={() => setCurrentView('add-subject')}
-              className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 rounded-lg font-semibold transition-all duration-200 text-sm shadow-lg hover:shadow-xl transform hover:scale-105"
-            >
-              <Plus className="w-4 h-4" />
-              Add Subject
-            </button>
-            <div className="flex gap-2 flex-1">
+        {/* Floating Bottom Navigation */}
+        <div className="fixed bottom-4 left-4 right-4 z-50">
+          <div className="max-w-md mx-auto bg-white/90 dark:bg-gray-800/90 backdrop-blur-lg border border-gray-200/50 dark:border-gray-700/50 rounded-2xl shadow-2xl p-2">
+            <div className="flex items-center justify-around">
+              <button
+                onClick={() => setCurrentView('dashboard')}
+                className={`flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-200 min-w-[60px] ${
+                  currentView === 'dashboard'
+                    ? 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg scale-105'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20'
+                }`}
+              >
+                <BarChart3 className="w-5 h-5 mb-1" />
+                <span className="text-xs font-semibold">Home</span>
+              </button>
+              
+              <button
+                onClick={() => setCurrentView('add-subject')}
+                className="flex flex-col items-center justify-center p-3 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 text-white shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 min-w-[60px]"
+              >
+                <Plus className="w-5 h-5 mb-1" />
+                <span className="text-xs font-semibold">Add</span>
+              </button>
+              
               <button
                 onClick={() => setCurrentView('what-if')}
-                className="flex-1 flex items-center justify-center gap-1 border-2 border-indigo-300 dark:border-indigo-500 text-indigo-700 dark:text-indigo-300 py-3 rounded-lg font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all duration-200 text-xs hover:border-indigo-400 dark:hover:border-indigo-400"
+                className={`flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-200 min-w-[60px] ${
+                  currentView === 'what-if'
+                    ? 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg scale-105'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20'
+                }`}
               >
-                What If?
+                <Sparkles className="w-5 h-5 mb-1" />
+                <span className="text-xs font-semibold">What If</span>
               </button>
+              
               <button
-              onClick={() => setCurrentView('history')}
-                className="flex-1 flex items-center justify-center gap-1 border-2 border-purple-300 dark:border-purple-500 text-purple-700 dark:text-purple-300 py-3 rounded-lg font-semibold hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 text-xs hover:border-purple-400 dark:hover:border-purple-400"
-            >
-              <Calendar className="w-4 h-4" />
-              History
-            </button>
+                onClick={() => setCurrentView('history')}
+                className={`flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-200 min-w-[60px] ${
+                  currentView === 'history'
+                    ? 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg scale-105'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20'
+                }`}
+              >
+                <Calendar className="w-5 h-5 mb-1" />
+                <span className="text-xs font-semibold">History</span>
+              </button>
             </div>
           </div>
         </div>
