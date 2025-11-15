@@ -166,94 +166,69 @@ function App() {
         )}
 
         {/* Action Buttons */}
-        {/* Professional Floating Navigation */}
+        {/* Black Pill Navigation Bar */}
         <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50">
-          <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border border-gray-200/60 dark:border-gray-700/60 rounded-3xl shadow-2xl p-1.5 min-w-[280px]">
-            {/* Active Indicator */}
-            <div className="relative">
-              <div 
-                className={`absolute top-0 bottom-0 bg-gradient-to-r from-indigo-500 via-purple-500 to-blue-500 rounded-2xl transition-all duration-500 ease-out ${
-                  currentView === 'dashboard' ? 'left-1.5 w-[64px]' :
-                  currentView === 'add-subject' ? 'left-[73px] w-[64px]' :
-                  currentView === 'what-if' ? 'left-[145px] w-[64px]' :
-                  currentView === 'history' ? 'left-[217px] w-[64px]' : ''
+          <div className="bg-gray-900 dark:bg-black rounded-full shadow-2xl px-6 py-3 border border-gray-800 dark:border-gray-700">
+            <div className="flex items-center justify-center gap-8">
+              <button
+                onClick={() => setCurrentView('dashboard')}
+                className={`p-3 rounded-full transition-all duration-300 ${
+                  currentView === 'dashboard'
+                    ? 'bg-gradient-to-r from-indigo-500 to-purple-500 shadow-lg transform scale-110'
+                    : 'hover:bg-gray-800 dark:hover:bg-gray-700 hover:scale-105'
                 }`}
-              />
+              >
+                <BarChart3 className={`w-6 h-6 transition-all duration-300 ${
+                  currentView === 'dashboard' 
+                    ? 'text-white' 
+                    : 'text-gray-400 hover:text-white'
+                }`} />
+              </button>
               
-              {/* Navigation Buttons */}
-              <div className="relative flex items-center justify-between px-1">
-                <button
-                  onClick={() => setCurrentView('dashboard')}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl transition-all duration-300 min-w-[64px] group ${
-                    currentView === 'dashboard'
-                      ? 'text-white transform scale-110'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:scale-105'
-                  }`}
-                >
-                  <BarChart3 className={`w-5 h-5 mb-1 transition-all duration-300 ${
-                    currentView === 'dashboard' ? 'drop-shadow-sm' : 'group-hover:scale-110'
-                  }`} />
-                  <span className={`text-xs font-bold transition-all duration-300 ${
-                    currentView === 'dashboard' ? 'text-white' : 'text-gray-500 dark:text-gray-400'
-                  }`}>
-                    Home
-                  </span>
-                </button>
-                
-                <button
-                  onClick={() => setCurrentView('add-subject')}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl transition-all duration-300 min-w-[64px] group ${
-                    currentView === 'add-subject'
-                      ? 'text-white transform scale-110'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:scale-105'
-                  }`}
-                >
-                  <Plus className={`w-5 h-5 mb-1 transition-all duration-300 ${
-                    currentView === 'add-subject' ? 'drop-shadow-sm' : 'group-hover:scale-110'
-                  }`} />
-                  <span className={`text-xs font-bold transition-all duration-300 ${
-                    currentView === 'add-subject' ? 'text-white' : 'text-gray-500 dark:text-gray-400'
-                  }`}>
-                    Add
-                  </span>
-                </button>
-                
-                <button
-                  onClick={() => setCurrentView('what-if')}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl transition-all duration-300 min-w-[64px] group ${
-                    currentView === 'what-if'
-                      ? 'text-white transform scale-110'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:scale-105'
-                  }`}
-                >
-                  <Sparkles className={`w-5 h-5 mb-1 transition-all duration-300 ${
-                    currentView === 'what-if' ? 'drop-shadow-sm' : 'group-hover:scale-110'
-                  }`} />
-                  <span className={`text-xs font-bold transition-all duration-300 ${
-                    currentView === 'what-if' ? 'text-white' : 'text-gray-500 dark:text-gray-400'
-                  }`}>
-                    What If
-                  </span>
-                </button>
-                
-                <button
-                  onClick={() => setCurrentView('history')}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl transition-all duration-300 min-w-[64px] group ${
-                    currentView === 'history'
-                      ? 'text-white transform scale-110'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:scale-105'
-                  }`}
-                >
-                  <Calendar className={`w-5 h-5 mb-1 transition-all duration-300 ${
-                    currentView === 'history' ? 'drop-shadow-sm' : 'group-hover:scale-110'
-                  }`} />
-                  <span className={`text-xs font-bold transition-all duration-300 ${
-                    currentView === 'history' ? 'text-white' : 'text-gray-500 dark:text-gray-400'
-                  }`}>
-                    History
-                  </span>
-                </button>
-              </div>
+              <button
+                onClick={() => setCurrentView('add-subject')}
+                className={`p-3 rounded-full transition-all duration-300 ${
+                  currentView === 'add-subject'
+                    ? 'bg-gradient-to-r from-indigo-500 to-purple-500 shadow-lg transform scale-110'
+                    : 'hover:bg-gray-800 dark:hover:bg-gray-700 hover:scale-105'
+                }`}
+              >
+                <Plus className={`w-6 h-6 transition-all duration-300 ${
+                  currentView === 'add-subject' 
+                    ? 'text-white' 
+                    : 'text-gray-400 hover:text-white'
+                }`} />
+              </button>
+              
+              <button
+                onClick={() => setCurrentView('what-if')}
+                className={`p-3 rounded-full transition-all duration-300 ${
+                  currentView === 'what-if'
+                    ? 'bg-gradient-to-r from-indigo-500 to-purple-500 shadow-lg transform scale-110'
+                    : 'hover:bg-gray-800 dark:hover:bg-gray-700 hover:scale-105'
+                }`}
+              >
+                <Sparkles className={`w-6 h-6 transition-all duration-300 ${
+                  currentView === 'what-if' 
+                    ? 'text-white' 
+                    : 'text-gray-400 hover:text-white'
+                }`} />
+              </button>
+              
+              <button
+                onClick={() => setCurrentView('history')}
+                className={`p-3 rounded-full transition-all duration-300 ${
+                  currentView === 'history'
+                    ? 'bg-gradient-to-r from-indigo-500 to-purple-500 shadow-lg transform scale-110'
+                    : 'hover:bg-gray-800 dark:hover:bg-gray-700 hover:scale-105'
+                }`}
+              >
+                <Calendar className={`w-6 h-6 transition-all duration-300 ${
+                  currentView === 'history' 
+                    ? 'text-white' 
+                    : 'text-gray-400 hover:text-white'
+                }`} />
+              </button>
             </div>
           </div>
         </div>
