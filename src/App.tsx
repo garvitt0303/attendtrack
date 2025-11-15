@@ -166,53 +166,94 @@ function App() {
         )}
 
         {/* Action Buttons */}
-        {/* Floating Bottom Navigation */}
-        <div className="fixed bottom-4 left-4 right-4 z-50">
-          <div className="max-w-md mx-auto bg-white/90 dark:bg-gray-800/90 backdrop-blur-lg border border-gray-200/50 dark:border-gray-700/50 rounded-2xl shadow-2xl p-2">
-            <div className="flex items-center justify-around">
-              <button
-                onClick={() => setCurrentView('dashboard')}
-                className={`flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-200 min-w-[60px] ${
-                  currentView === 'dashboard'
-                    ? 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg scale-105'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20'
+        {/* Professional Floating Navigation */}
+        <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50">
+          <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border border-gray-200/60 dark:border-gray-700/60 rounded-3xl shadow-2xl p-1.5 min-w-[280px]">
+            {/* Active Indicator */}
+            <div className="relative">
+              <div 
+                className={`absolute top-0 bottom-0 bg-gradient-to-r from-indigo-500 via-purple-500 to-blue-500 rounded-2xl transition-all duration-500 ease-out ${
+                  currentView === 'dashboard' ? 'left-1.5 w-[64px]' :
+                  currentView === 'add-subject' ? 'left-[73px] w-[64px]' :
+                  currentView === 'what-if' ? 'left-[145px] w-[64px]' :
+                  currentView === 'history' ? 'left-[217px] w-[64px]' : ''
                 }`}
-              >
-                <BarChart3 className="w-5 h-5 mb-1" />
-                <span className="text-xs font-semibold">Home</span>
-              </button>
+              />
               
-              <button
-                onClick={() => setCurrentView('add-subject')}
-                className="flex flex-col items-center justify-center p-3 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 text-white shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 min-w-[60px]"
-              >
-                <Plus className="w-5 h-5 mb-1" />
-                <span className="text-xs font-semibold">Add</span>
-              </button>
-              
-              <button
-                onClick={() => setCurrentView('what-if')}
-                className={`flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-200 min-w-[60px] ${
-                  currentView === 'what-if'
-                    ? 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg scale-105'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20'
-                }`}
-              >
-                <Sparkles className="w-5 h-5 mb-1" />
-                <span className="text-xs font-semibold">What If</span>
-              </button>
-              
-              <button
-                onClick={() => setCurrentView('history')}
-                className={`flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-200 min-w-[60px] ${
-                  currentView === 'history'
-                    ? 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg scale-105'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20'
-                }`}
-              >
-                <Calendar className="w-5 h-5 mb-1" />
-                <span className="text-xs font-semibold">History</span>
-              </button>
+              {/* Navigation Buttons */}
+              <div className="relative flex items-center justify-between px-1">
+                <button
+                  onClick={() => setCurrentView('dashboard')}
+                  className={`flex flex-col items-center justify-center p-3 rounded-2xl transition-all duration-300 min-w-[64px] group ${
+                    currentView === 'dashboard'
+                      ? 'text-white transform scale-110'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:scale-105'
+                  }`}
+                >
+                  <BarChart3 className={`w-5 h-5 mb-1 transition-all duration-300 ${
+                    currentView === 'dashboard' ? 'drop-shadow-sm' : 'group-hover:scale-110'
+                  }`} />
+                  <span className={`text-xs font-bold transition-all duration-300 ${
+                    currentView === 'dashboard' ? 'text-white' : 'text-gray-500 dark:text-gray-400'
+                  }`}>
+                    Home
+                  </span>
+                </button>
+                
+                <button
+                  onClick={() => setCurrentView('add-subject')}
+                  className={`flex flex-col items-center justify-center p-3 rounded-2xl transition-all duration-300 min-w-[64px] group ${
+                    currentView === 'add-subject'
+                      ? 'text-white transform scale-110'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:scale-105'
+                  }`}
+                >
+                  <Plus className={`w-5 h-5 mb-1 transition-all duration-300 ${
+                    currentView === 'add-subject' ? 'drop-shadow-sm' : 'group-hover:scale-110'
+                  }`} />
+                  <span className={`text-xs font-bold transition-all duration-300 ${
+                    currentView === 'add-subject' ? 'text-white' : 'text-gray-500 dark:text-gray-400'
+                  }`}>
+                    Add
+                  </span>
+                </button>
+                
+                <button
+                  onClick={() => setCurrentView('what-if')}
+                  className={`flex flex-col items-center justify-center p-3 rounded-2xl transition-all duration-300 min-w-[64px] group ${
+                    currentView === 'what-if'
+                      ? 'text-white transform scale-110'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:scale-105'
+                  }`}
+                >
+                  <Sparkles className={`w-5 h-5 mb-1 transition-all duration-300 ${
+                    currentView === 'what-if' ? 'drop-shadow-sm' : 'group-hover:scale-110'
+                  }`} />
+                  <span className={`text-xs font-bold transition-all duration-300 ${
+                    currentView === 'what-if' ? 'text-white' : 'text-gray-500 dark:text-gray-400'
+                  }`}>
+                    What If
+                  </span>
+                </button>
+                
+                <button
+                  onClick={() => setCurrentView('history')}
+                  className={`flex flex-col items-center justify-center p-3 rounded-2xl transition-all duration-300 min-w-[64px] group ${
+                    currentView === 'history'
+                      ? 'text-white transform scale-110'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:scale-105'
+                  }`}
+                >
+                  <Calendar className={`w-5 h-5 mb-1 transition-all duration-300 ${
+                    currentView === 'history' ? 'drop-shadow-sm' : 'group-hover:scale-110'
+                  }`} />
+                  <span className={`text-xs font-bold transition-all duration-300 ${
+                    currentView === 'history' ? 'text-white' : 'text-gray-500 dark:text-gray-400'
+                  }`}>
+                    History
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
