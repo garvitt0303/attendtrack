@@ -157,13 +157,20 @@ function App() {
         </div>
 
         {subjects.length === 0 && (
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-8 text-center shadow-sm border border-gray-200 dark:border-gray-700">
-              <div className="text-indigo-300 dark:text-indigo-400 mb-4">
-                <Plus className="w-12 h-12 mx-auto" />
+          <button
+            onClick={() => setCurrentView('add-subject')}
+            className="w-full bg-white dark:bg-gray-800 rounded-lg p-8 text-center shadow-sm border-2 border-dashed border-indigo-200 dark:border-indigo-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-md active:scale-[0.98] transition-all duration-200"
+          >
+              <div className="text-indigo-400 dark:text-indigo-500 mb-4 inline-flex p-3 rounded-full bg-indigo-50 dark:bg-indigo-900/30">
+                <Plus className="w-12 h-12" />
               </div>
               <p className="text-gray-900 dark:text-gray-100 mb-2 font-semibold">No subjects added yet</p>
-              <p className="text-gray-600 dark:text-gray-400">Add your first subject to start tracking attendance</p>
-          </div>
+              <p className="text-gray-600 dark:text-gray-400 mb-4">Add your first subject to start tracking attendance</p>
+              <span className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-5 py-2.5 rounded-lg font-semibold text-sm shadow-md">
+                <Plus className="w-4 h-4" />
+                Add Subject
+              </span>
+          </button>
         )}
 
         {/* Action Buttons */}
