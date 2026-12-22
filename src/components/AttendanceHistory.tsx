@@ -215,13 +215,19 @@ export function AttendanceHistory({ records, subjects, onClose }: AttendanceHist
                             minute: '2-digit' 
                           })}
                         </span>
-                        <span className={`px-3 py-1 rounded-full text-xs font-bold shadow-sm ${
-                        record.status === 'present' 
-                          ? 'bg-gradient-to-r from-emerald-100 to-green-100 dark:from-emerald-900/30 dark:to-green-900/30 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-600' 
-                          : 'bg-gradient-to-r from-rose-100 to-red-100 dark:from-rose-900/30 dark:to-red-900/30 text-rose-700 dark:text-rose-400 border border-rose-300 dark:border-rose-600'
+                        {record.status === 'backfill' ? (
+                          <span className="px-3 py-1 rounded-full text-xs font-bold shadow-sm bg-gradient-to-r from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 text-indigo-700 dark:text-indigo-400 border border-indigo-300 dark:border-indigo-600">
+                            Previous: {record.backfill?.classesAttended ?? 0}/{record.backfill?.classesHeld ?? 0}
+                          </span>
+                        ) : (
+                          <span className={`px-3 py-1 rounded-full text-xs font-bold shadow-sm ${
+                          record.status === 'present'
+                            ? 'bg-gradient-to-r from-emerald-100 to-green-100 dark:from-emerald-900/30 dark:to-green-900/30 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-600'
+                            : 'bg-gradient-to-r from-rose-100 to-red-100 dark:from-rose-900/30 dark:to-red-900/30 text-rose-700 dark:text-rose-400 border border-rose-300 dark:border-rose-600'
                       }`}>
                         {record.status === 'present' ? 'Present' : 'Absent'}
                         </span>
+                        )}
                       </div>
                     </div>
                   ))}

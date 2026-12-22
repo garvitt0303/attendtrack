@@ -25,7 +25,8 @@ export interface AttendanceRecord {
   subjectId: string;
   subjectName: string;
   date: Date;
-  status: 'present' | 'absent';
+  status: 'present' | 'absent' | 'backfill';
+  backfill?: { classesHeld: number; classesAttended: number };
 }
 
 export interface AttendanceCalculations {

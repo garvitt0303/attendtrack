@@ -30,12 +30,18 @@ export function exportAttendanceCsv(subjects: Subject[], records: AttendanceReco
   );
   for (const record of sortedRecords) {
     const d = new Date(record.date);
+    const status =
+      record.status === 'backfill'
+        ? `Previous (${record.backfill?.classesAttended ?? 0}/${record.backfill?.classesHeld ?? 0})`
+        : record.status === 'present'
+          ? 'Present'
+          : 'Absent';
     lines.push(
       [
         d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
         d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
         record.subjectName,
-        record.status === 'present' ? 'Present' : 'Absent',
+        status,
       ]
         .map(escapeCsv)
         .join(',')

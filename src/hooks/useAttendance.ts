@@ -41,8 +41,21 @@ export function useAttendance() {
       createdAt: new Date(),
     };
     setSubjects(prev => [...prev, newSubject]);
+
+    if (classesHeld > 0) {
+      const backfillRecord: AttendanceRecord = {
+        id: crypto.randomUUID(),
+        subjectId: newSubject.id,
+        subjectName: name,
+        date: new Date(),
+        status: 'backfill',
+        backfill: { classesHeld, classesAttended },
+      };
+      setRecords(prev => [backfillRecord, ...prev]);
+    }
+
     return newSubject;
-  }, [setSubjects]);
+  }, [setSubjects, setRecords]);
 
   const updateSubject = useCallback((id: string, updates: Partial<Subject>) => {
     setSubjects(prev => prev.map(subject => 
