@@ -1,23 +1,29 @@
 import React, { useState } from 'react';
 import { X, Plus } from 'lucide-react';
+import { SUBJECT_COLORS } from '../types';
 
 interface AddSubjectModalProps {
   onClose: () => void;
-  onAdd: (name: string, classesHeld: number, classesAttended: number) => void;
+  onAdd: (data: { name: string; description: string; color: string; classesHeld: number; classesAttended: number }) => void;
 }
 
 export default function AddSubjectModal({ onClose, onAdd }: AddSubjectModalProps) {
   const [name, setName] = useState('');
+  const [description, setDescription] = useState('');
+  const [color, setColor] = useState<string>(SUBJECT_COLORS[0]);
   const [classesHeld, setClassesHeld] = useState(0);
   const [classesAttended, setClassesAttended] = useState(0);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (name.trim() && classesAttended <= classesHeld) {
-      onAdd(name.trim(), classesHeld, classesAttended);
-      setName('');
-      setClassesHeld(0);
-      setClassesAttended(0);
+      onAdd({
+        name: name.trim(),
+        description: description.trim(),
+        color,
+        classesHeld,
+        classesAttended,
+      });
       onClose();
     }
   };
@@ -52,6 +58,44 @@ export default function AddSubjectModal({ onClose, onAdd }: AddSubjectModalProps
               style={{ fontSize: '16px' }}
               required
             />
+          </div>
+
+          <div>
+            <label htmlFor="subject-description" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Description <span className="font-normal text-gray-400 dark:text-gray-500">(optional)</span>
+            </label>
+            <textarea
+              id="subject-description"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="e.g. Professor, room, schedule notes"
+              rows={2}
+              maxLength={200}
+              className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:text-white transition-colors text-base min-h-[44px] touch-manipulation resize-none"
+              style={{ fontSize: '16px' }}
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              Color
+            </label>
+            <div className="flex flex-wrap gap-2.5">
+              {SUBJECT_COLORS.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  aria-label={`Select color ${c}`}
+                  onClick={() => setColor(c)}
+                  className={`w-9 h-9 rounded-full transition-all duration-200 active:scale-95 ${
+                    color === c
+                      ? 'ring-2 ring-offset-2 ring-gray-900 dark:ring-white dark:ring-offset-gray-800 scale-110'
+                      : 'hover:scale-110 opacity-80 hover:opacity-100'
+                  }`}
+                  style={{ backgroundColor: c }}
+                />
+              ))}
+            </div>
           </div>
 
           <div>

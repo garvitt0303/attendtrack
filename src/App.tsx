@@ -49,8 +49,8 @@ function App() {
     }
   };
 
-  const handleAddSubject = (name: string, classesHeld: number, classesAttended: number) => {
-    addSubject(name, classesHeld, classesAttended);
+  const handleAddSubject = (data: { name: string; description: string; color: string; classesHeld: number; classesAttended: number }) => {
+    addSubject(data.name, data.classesHeld, data.classesAttended, data.description, data.color);
     setCurrentView('dashboard');
   };
 

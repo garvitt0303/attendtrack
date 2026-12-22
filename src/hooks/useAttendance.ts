@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo } from 'react';
 import { useLocalStorage } from './useLocalStorage';
 import type { Subject, AttendanceRecord, AttendanceStats, AttendanceCalculations } from '../types';
+import { SUBJECT_COLORS } from '../types';
 
 export function useAttendance() {
   const [storedSubjects, setStoredSubjects] = useLocalStorage<Subject[]>('attendance-subjects', []);
@@ -29,10 +30,12 @@ export function useAttendance() {
     setStoredRecords(updater);
   }, [setStoredRecords]);
 
-  const addSubject = useCallback((name: string, classesHeld: number = 0, classesAttended: number = 0) => {
+  const addSubject = useCallback((name: string, classesHeld: number = 0, classesAttended: number = 0, description: string = '', color: string = SUBJECT_COLORS[0]) => {
     const newSubject: Subject = {
       id: crypto.randomUUID(),
       name,
+      description: description || undefined,
+      color,
       classesHeld,
       classesAttended,
       createdAt: new Date(),

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Plus, Minus, Trash2 } from 'lucide-react';
 import type { Subject } from '../types';
+import { SUBJECT_COLORS } from '../types';
 
 interface SubjectDetailsProps {
   subject: Subject;
@@ -70,6 +71,39 @@ export function SubjectDetails({ subject, onClose, onUpdate, onDelete }: Subject
               className="w-full text-lg font-bold border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200 min-h-[44px] touch-manipulation"
               style={{ fontSize: '16px' }}
             />
+          </div>
+
+          <div className="mb-4">
+            <p className="text-gray-700 dark:text-gray-300 mb-2 font-semibold text-sm">Description</p>
+            <textarea
+              value={localSubject.description || ''}
+              onChange={(e) => setLocalSubject({ ...localSubject, description: e.target.value })}
+              rows={2}
+              maxLength={200}
+              placeholder="e.g. Professor, room, schedule notes"
+              className="w-full border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200 resize-none touch-manipulation"
+              style={{ fontSize: '16px' }}
+            />
+          </div>
+
+          <div className="mb-4">
+            <p className="text-gray-700 dark:text-gray-300 mb-2 font-semibold text-sm">Color</p>
+            <div className="flex flex-wrap gap-2.5">
+              {SUBJECT_COLORS.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  aria-label={`Select color ${c}`}
+                  onClick={() => setLocalSubject({ ...localSubject, color: c })}
+                  className={`w-9 h-9 rounded-full transition-all duration-200 active:scale-95 ${
+                    (localSubject.color || '#6366f1') === c
+                      ? 'ring-2 ring-offset-2 ring-gray-900 dark:ring-white dark:ring-offset-gray-800 scale-110'
+                      : 'hover:scale-110 opacity-80 hover:opacity-100'
+                  }`}
+                  style={{ backgroundColor: c }}
+                />
+              ))}
+            </div>
           </div>
 
           <div className="space-y-6">
