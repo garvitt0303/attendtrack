@@ -1,15 +1,25 @@
 import React from 'react';
-import { ArrowLeft, Calendar, X } from 'lucide-react';
-import type { AttendanceRecord } from '../types';
+import { ArrowLeft, Calendar, X, Download } from 'lucide-react';
+import type { AttendanceRecord, Subject } from '../types';
+import { exportAttendanceCsv } from '../utils/exportAttendance';
 
 interface AttendanceHistoryProps {
   records: AttendanceRecord[];
+  subjects: Subject[];
   onClose: () => void;
 }
 
-export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) {
+export function AttendanceHistory({ records, subjects, onClose }: AttendanceHistoryProps) {
   const [selectedDate, setSelectedDate] = React.useState<string>('');
   const [showDatePicker, setShowDatePicker] = React.useState(false);
+  const [showExportToast, setShowExportToast] = React.useState(false);
+
+  const handleExport = () => {
+    if (records.length === 0) return;
+    exportAttendanceCsv(subjects, records);
+    setShowExportToast(true);
+    setTimeout(() => setShowExportToast(false), 3000);
+  };
 
   // Filter records by selected date if a date is selected
   const filteredRecords = selectedDate 
@@ -78,6 +88,14 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
             <h1 className="text-xl font-bold text-white">History</h1>
           </div>
           <div className="flex items-center gap-1.5">
+            <button
+              onClick={handleExport}
+              disabled={records.length === 0}
+              title="Export attendance history"
+              className="p-2 rounded-lg bg-white/20 hover:bg-white/30 disabled:opacity-40 disabled:cursor-not-allowed hover:scale-110 active:scale-95 transition-all duration-200"
+            >
+              <Download className="w-4 h-4 text-white" />
+            </button>
             {selectedDate && (
               <button
                 onClick={clearDateFilter}
@@ -138,6 +156,12 @@ export function AttendanceHistory({ records, onClose }: AttendanceHistoryProps) 
         )}
 
       <div className="p-4">
+        {showExportToast && (
+          <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-4 py-2.5 rounded-lg shadow-xl text-sm font-semibold flex items-center gap-2">
+            <Download className="w-4 h-4" />
+            Attendance history exported
+          </div>
+        )}
         {selectedDate && (
           <div className="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 border-2 border-indigo-200 dark:border-indigo-700 rounded-lg p-4 mb-4 shadow-md">
             <div className="flex items-center justify-between">

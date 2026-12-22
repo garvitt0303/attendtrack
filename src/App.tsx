@@ -69,6 +69,7 @@ function App() {
     return (
       <AttendanceHistory
         records={records}
+        subjects={subjects}
         onClose={() => setCurrentView('dashboard')}
       />
     );
