@@ -11,18 +11,29 @@ export default function AddSubjectModal({ onClose, onAdd }: AddSubjectModalProps
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [color, setColor] = useState<string>(SUBJECT_COLORS[0]);
-  const [classesHeld, setClassesHeld] = useState(0);
-  const [classesAttended, setClassesAttended] = useState(0);
+  const [classesHeld, setClassesHeld] = useState('');
+  const [classesAttended, setClassesAttended] = useState('');
+
+  const heldCount = classesHeld === '' ? 0 : parseInt(classesHeld, 10) || 0;
+  const attendedCount = classesAttended === '' ? 0 : parseInt(classesAttended, 10) || 0;
+  const invalidAttendance = attendedCount > heldCount;
+
+  const handleCountChange = (setter: (v: string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    if (value === '' || /^[0-9]+$/.test(value)) {
+      setter(value);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (name.trim() && classesAttended <= classesHeld) {
+    if (name.trim() && !invalidAttendance) {
       onAdd({
         name: name.trim(),
         description: description.trim(),
         color,
-        classesHeld,
-        classesAttended,
+        classesHeld: heldCount,
+        classesAttended: attendedCount,
       });
       onClose();
     }
@@ -109,20 +120,10 @@ export default function AddSubjectModal({ onClose, onAdd }: AddSubjectModalProps
               pattern="[0-9]*"
               min="0"
               value={classesHeld}
-              onChange={(e) => {
-                const value = e.target.value;
-                if (value === '' || value === '0') {
-                  setClassesHeld(0);
-                } else {
-                  const numValue = parseInt(value, 10);
-                  if (!isNaN(numValue) && numValue >= 0) {
-                    setClassesHeld(numValue);
-                  }
-                }
-              }}
+              onChange={handleCountChange(setClassesHeld)}
+              placeholder="0"
               className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:text-white transition-colors text-base min-h-[44px] touch-manipulation"
               style={{ fontSize: '16px' }}
-              required
             />
           </div>
 
@@ -136,26 +137,15 @@ export default function AddSubjectModal({ onClose, onAdd }: AddSubjectModalProps
               inputMode="numeric"
               pattern="[0-9]*"
               min="0"
-              max={classesHeld}
               value={classesAttended}
-              onChange={(e) => {
-                const value = e.target.value;
-                if (value === '' || value === '0') {
-                  setClassesAttended(0);
-                } else {
-                  const numValue = parseInt(value, 10);
-                  if (!isNaN(numValue) && numValue >= 0) {
-                    setClassesAttended(Math.min(classesHeld, numValue));
-                  }
-                }
-              }}
+              onChange={handleCountChange(setClassesAttended)}
+              placeholder="0"
               className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:text-white transition-colors text-base min-h-[44px] touch-manipulation"
               style={{ fontSize: '16px' }}
-              required
             />
           </div>
 
-          {classesAttended > classesHeld && (
+          {invalidAttendance && (
             <div className="text-red-600 dark:text-red-400 text-sm font-medium">
               Classes attended cannot exceed classes held
             </div>
@@ -171,7 +161,7 @@ export default function AddSubjectModal({ onClose, onAdd }: AddSubjectModalProps
             </button>
             <button
               type="submit"
-              disabled={!name.trim() || classesAttended > classesHeld}
+              disabled={!name.trim() || invalidAttendance}
               className="flex-1 px-4 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-lg hover:from-indigo-700 hover:to-purple-700 hover:scale-105 transition-all duration-200 font-medium shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
             >
               <Plus className="w-4 h-4" />
