@@ -166,7 +166,7 @@ export function WhatIfCalculator({ subjects, stats, targetPercentage, onClose }:
           <div className="bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 rounded-lg p-8 text-center shadow-lg border-2 border-orange-200 dark:border-orange-700">
               <AlertTriangle className="w-12 h-12 text-orange-500 dark:text-orange-400 mx-auto mb-4" />
               <p className="text-gray-700 dark:text-gray-300 font-semibold mb-1">No subjects added yet</p>
-              <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">Add subjects to use the What If calculator</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">Add a subject to use the What If calculator</p>
           </div>
         </div>
       </div>
@@ -384,7 +384,7 @@ export function WhatIfCalculator({ subjects, stats, targetPercentage, onClose }:
               )}
               {calculatorMode === 'miss' && classesToMiss > 1 && (
                 <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">
-                  Missing {classesToMiss} classes will significantly impact your attendance
+                  Missing {classesToMiss} classes will noticeably lower your attendance
                 </p>
               )}
               {calculatorMode === 'attend' && classesToAttend === 1 && (whatIfData.percentageIncrease || 0) > 0 && (
@@ -394,7 +394,7 @@ export function WhatIfCalculator({ subjects, stats, targetPercentage, onClose }:
               )}
               {calculatorMode === 'attend' && classesToAttend > 1 && (
                 <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">
-                  Attending {classesToAttend} classes will significantly boost your attendance
+                  Attending {classesToAttend} classes will noticeably improve your attendance
                 </p>
               )}
             </div>
@@ -409,7 +409,7 @@ export function WhatIfCalculator({ subjects, stats, targetPercentage, onClose }:
               </div>
             )}
             
-            {calculatorMode === 'miss' && whatIfData.newPercentage < 60 && (
+            {calculatorMode === 'miss' && whatIfData.newPercentage < 60 && whatIfData.currentPercentage >= 60 && (
               <div className="mt-3 p-2 bg-gradient-to-r from-red-200 to-rose-200 dark:from-red-900/50 dark:to-rose-900/50 border-2 border-red-400 dark:border-red-600 rounded-md shadow-md">
                 <p className="text-red-900 dark:text-red-200 font-bold text-xs flex items-center gap-1.5">
                   <AlertTriangle className="w-3 h-3" />

@@ -30,7 +30,7 @@ export interface AttendanceRecord {
 }
 
 export interface AttendanceCalculations {
-  classesToReach75: number;
+  classesToReachTarget: number;
   canSafelyMiss: number;
   totalClasses: number;
   totalAttended: number;

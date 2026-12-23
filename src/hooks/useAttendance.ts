@@ -115,7 +115,7 @@ export function useAttendance() {
         attendanceLevel: 'poor',
         targetPercentage,
         calculations: {
-          classesToReach75: 0,
+          classesToReachTarget: 0,
           canSafelyMiss: 0,
           totalClasses: 0,
           totalAttended: 0
@@ -135,11 +135,11 @@ export function useAttendance() {
     else if (overallPercentage >= targetPercentage - 15) attendanceLevel = 'needs-improvement';
 
     // Classes needed to reach the target, assuming all new classes are attended
-    let classesToReach75 = 0;
+    let classesToReachTarget = 0;
     if (overallPercentage < targetPercentage) {
       const targetAttended = target * totalClasses;
       if (totalAttended < targetAttended) {
-        classesToReach75 = Math.ceil((targetAttended - totalAttended) / target);
+        classesToReachTarget = Math.ceil((targetAttended - totalAttended) / target);
       }
     }
 
@@ -151,7 +151,7 @@ export function useAttendance() {
     }
 
     const calculations: AttendanceCalculations = {
-      classesToReach75,
+      classesToReachTarget,
       canSafelyMiss,
       totalClasses,
       totalAttended

@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, Target, Shield, Pencil, Check } from 'lucide-react';
+import { BarChart3, Target, Pencil, Check } from 'lucide-react';
 import type { AttendanceStats } from '../types';
 
 interface AttendanceOverviewProps {
@@ -29,7 +29,7 @@ export function AttendanceOverview({ stats, onChangeTarget }: AttendanceOverview
       case 'excellent': return 'Excellent!';
       case 'good': return 'Good work!';
       case 'needs-improvement': return 'Needs improvement!';
-      case 'poor': return 'Critical - improve now!';
+      case 'poor': return 'Critical — act now!';
     }
   };
 
@@ -62,13 +62,13 @@ export function AttendanceOverview({ stats, onChangeTarget }: AttendanceOverview
             {/* Additional info based on attendance level */}
             {stats.overallPercentage >= target && calculations.canSafelyMiss > 0 && (
               <p className="text-indigo-100 text-xs font-medium bg-white/20 px-2 py-1 rounded backdrop-blur-sm">
-                ✨ You can safely miss {calculations.canSafelyMiss} more classes
+                ✨ You can safely miss {calculations.canSafelyMiss} more {calculations.canSafelyMiss === 1 ? 'class' : 'classes'}
               </p>
             )}
           
             {stats.overallPercentage < target && calculations.classesToReach75 > 0 && (
               <p className="text-indigo-100 text-xs font-medium bg-white/20 px-2 py-1 rounded backdrop-blur-sm">
-                🎯 Need {calculations.classesToReach75} more classes to reach {target}%
+                🎯 Attend {calculations.classesToReachTarget} more {calculations.classesToReachTarget === 1 ? 'class' : 'classes'} to reach {target}%
               </p>
             )}
 
@@ -122,7 +122,7 @@ export function AttendanceOverview({ stats, onChangeTarget }: AttendanceOverview
             <div className="flex items-center gap-2 mb-2">
               <Target className="w-4 h-4 text-orange-600 dark:text-orange-400" />
               <span className="text-xs font-semibold text-orange-800 dark:text-orange-300">
-              {stats.overallPercentage < target ? `To Reach ${target}%` : 'Safe to Miss'}
+              {stats.overallPercentage < target ? `To reach ${target}%` : 'Safe to miss'}
               </span>
             </div>
             <p className="text-2xl font-bold text-orange-600 dark:text-orange-400 mb-0.5">
