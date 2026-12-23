@@ -6,6 +6,7 @@ import { SUBJECT_COLORS } from '../types';
 export function useAttendance() {
   const [storedSubjects, setStoredSubjects] = useLocalStorage<Subject[]>('attendance-subjects', []);
   const [storedRecords, setStoredRecords] = useLocalStorage<AttendanceRecord[]>('attendance-records', []);
+  const [targetPercentage, setTargetPercentage] = useLocalStorage<number>('attendance-target-percentage', 75);
 
   // Convert date strings back to Date objects
   const subjects = useMemo(() => 
@@ -93,14 +94,21 @@ export function useAttendance() {
     setRecords(prev => [newRecord, ...prev]);
   }, [subjects, setSubjects, setRecords]);
 
+  const setTarget = useCallback((value: number) => {
+    const clamped = Math.max(1, Math.min(100, Math.round(value)));
+    setTargetPercentage(clamped);
+  }, [setTargetPercentage]);
+
   const stats: AttendanceStats = useMemo(() => {
     const totalSubjects = subjects.length;
-    
+    const target = targetPercentage / 100;
+
     if (totalSubjects === 0) {
       return {
         totalSubjects: 0,
         overallPercentage: 0,
         attendanceLevel: 'poor',
+        targetPercentage,
         calculations: {
           classesToReach75: 0,
           canSafelyMiss: 0,
@@ -117,36 +125,24 @@ export function useAttendance() {
     const overallPercentage = totalClasses > 0 ? Math.round((totalAttended / totalClasses) * 10000) / 100 : 0;
     
     let attendanceLevel: AttendanceStats['attendanceLevel'] = 'poor';
-    if (overallPercentage >= 85) attendanceLevel = 'excellent';
-    else if (overallPercentage >= 75) attendanceLevel = 'good';
-    else if (overallPercentage >= 60) attendanceLevel = 'needs-improvement';
+    if (overallPercentage >= targetPercentage + 10) attendanceLevel = 'excellent';
+    else if (overallPercentage >= targetPercentage) attendanceLevel = 'good';
+    else if (overallPercentage >= targetPercentage - 15) attendanceLevel = 'needs-improvement';
 
-    // Fix: Calculate classes needed to reach 75% - corrected formula
+    // Classes needed to reach the target, assuming all new classes are attended
     let classesToReach75 = 0;
-    if (overallPercentage < 75) {
-      // To reach 75%: (totalAttended + attendedInNewClasses) / (totalClasses + newClasses) = 0.75
-      // Assuming all new classes are attended: (totalAttended + x) / (totalClasses + x) = 0.75
-      // Solving: totalAttended + x = 0.75 * (totalClasses + x)
-      // totalAttended + x = 0.75 * totalClasses + 0.75 * x
-      // x - 0.75 * x = 0.75 * totalClasses - totalAttended
-      // 0.25 * x = 0.75 * totalClasses - totalAttended
-      // x = (0.75 * totalClasses - totalAttended) / 0.25
-      const targetAttended = 0.75 * totalClasses;
+    if (overallPercentage < targetPercentage) {
+      const targetAttended = target * totalClasses;
       if (totalAttended < targetAttended) {
-        classesToReach75 = Math.ceil((targetAttended - totalAttended) / 0.25);
+        classesToReach75 = Math.ceil((targetAttended - totalAttended) / target);
       }
     }
 
-    // Fix: Calculate classes that can be safely missed - corrected formula
+    // Classes that can be missed while staying at or above the target
     let canSafelyMiss = 0;
-    if (overallPercentage >= 75) {
-      // To maintain 75%: totalAttended / (totalClasses + missedClasses) >= 0.75
-      // Solving: totalAttended >= 0.75 * (totalClasses + x)
-      // totalAttended >= 0.75 * totalClasses + 0.75 * x
-      // totalAttended - 0.75 * totalClasses >= 0.75 * x
-      // x <= (totalAttended - 0.75 * totalClasses) / 0.75
-      const buffer = totalAttended - (0.75 * totalClasses);
-      canSafelyMiss = buffer > 0 ? Math.floor(buffer / 0.75) : 0;
+    if (overallPercentage >= targetPercentage) {
+      const buffer = totalAttended - (target * totalClasses);
+      canSafelyMiss = buffer > 0 ? Math.floor(buffer / target) : 0;
     }
 
     const calculations: AttendanceCalculations = {
@@ -160,14 +156,17 @@ export function useAttendance() {
       totalSubjects,
       overallPercentage,
       attendanceLevel,
+      targetPercentage,
       calculations,
     };
-  }, [subjects]);
+  }, [subjects, targetPercentage]);
 
   return {
     subjects,
     records,
     stats,
+    targetPercentage,
+    setTarget,
     addSubject,
     updateSubject,
     deleteSubject,

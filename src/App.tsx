@@ -13,7 +13,7 @@ import type { Subject } from './types';
 type View = 'dashboard' | 'subject-details' | 'history' | 'add-subject' | 'what-if';
 
 function App() {
-  const { subjects, records, stats, addSubject, updateSubject, deleteSubject, markAttendance } = useAttendance();
+  const { subjects, records, stats, targetPercentage, setTarget, addSubject, updateSubject, deleteSubject, markAttendance } = useAttendance();
   const { isDarkMode, toggleDarkMode } = useDarkMode();
   const [currentView, setCurrentView] = useState<View>('dashboard');
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
@@ -80,6 +80,7 @@ function App() {
       <WhatIfCalculator
         subjects={subjects}
         stats={stats}
+        targetPercentage={targetPercentage}
         onClose={() => setCurrentView('dashboard')}
       />
     );
@@ -126,7 +127,7 @@ function App() {
                 <div className="flex items-center gap-1.5 bg-white/15 rounded-lg px-2 py-1">
                   <Target className="w-3 h-3 text-white/80" />
                   <span className="text-white font-bold text-xs">
-                    {stats.overallPercentage < 75 ? `${stats.calculations.classesToReach75} needed` : `${stats.calculations.canSafelyMiss} safe`}
+                    {stats.overallPercentage < targetPercentage ? `${stats.calculations.classesToReach75} needed` : `${stats.calculations.canSafelyMiss} safe`}
                   </span>
                 </div>
               </div>
@@ -142,7 +143,7 @@ function App() {
       {/* Main Content */}
       <div className="max-w-md mx-auto p-4 pb-24 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 min-h-screen">
         {/* Overview Card */}
-        <AttendanceOverview stats={stats} />
+        <AttendanceOverview stats={stats} onChangeTarget={setTarget} />
 
         {/* Subject List */}
         <div className="space-y-3">
@@ -150,6 +151,7 @@ function App() {
             <AttendanceCard
               key={subject.id}
               subject={subject}
+              targetPercentage={targetPercentage}
               onMarkPresent={() => markAttendance(subject.id, 'present')}
               onMarkAbsent={() => markAttendance(subject.id, 'absent')}
               onClick={() => handleSubjectClick(subject)}

@@ -4,12 +4,13 @@ import type { Subject } from '../types';
 
 interface AttendanceCardProps {
   subject: Subject;
+  targetPercentage: number;
   onMarkPresent: () => void;
   onMarkAbsent: () => void;
   onClick: () => void;
 }
 
-export function AttendanceCard({ subject, onMarkPresent, onMarkAbsent, onClick }: AttendanceCardProps) {
+export function AttendanceCard({ subject, targetPercentage, onMarkPresent, onMarkAbsent, onClick }: AttendanceCardProps) {
   // Calculate actual attendance points considering attendance per class
   const attendancePerClass = subject.attendancePerClass || 1;
   const totalClassPoints = subject.classesHeld * attendancePerClass;
@@ -17,14 +18,14 @@ export function AttendanceCard({ subject, onMarkPresent, onMarkAbsent, onClick }
   const percentage = totalClassPoints > 0 ? Math.round((totalAttendedPoints / totalClassPoints) * 10000) / 100 : 0;
   
   const getColorClasses = () => {
-    if (percentage >= 75) return 'bg-gradient-to-r from-emerald-500 to-green-500';
-    if (percentage >= 60) return 'bg-gradient-to-r from-amber-500 to-orange-500';
+    if (percentage >= targetPercentage) return 'bg-gradient-to-r from-emerald-500 to-green-500';
+    if (percentage >= targetPercentage - 15) return 'bg-gradient-to-r from-amber-500 to-orange-500';
     return 'bg-gradient-to-r from-rose-500 to-red-500';
   };
 
   const getStatusIcon = () => {
-    if (percentage >= 75) return <Check className="w-4 h-4 text-white bg-emerald-500 rounded-full p-0.5" />;
-    if (percentage >= 60) return null;
+    if (percentage >= targetPercentage) return <Check className="w-4 h-4 text-white bg-emerald-500 rounded-full p-0.5" />;
+    if (percentage >= targetPercentage - 15) return null;
     return <X className="w-4 h-4 text-white bg-rose-500 rounded-full p-0.5" />;
   };
 

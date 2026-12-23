@@ -5,10 +5,11 @@ import type { Subject, AttendanceStats } from '../types';
 interface WhatIfCalculatorProps {
   subjects: Subject[];
   stats: AttendanceStats;
+  targetPercentage: number;
   onClose: () => void;
 }
 
-export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorProps) {
+export function WhatIfCalculator({ subjects, stats, targetPercentage, onClose }: WhatIfCalculatorProps) {
   const [classesToMiss, setClassesToMiss] = useState(0);
   const [classesToAttend, setClassesToAttend] = useState(0);
   const [calculatorMode, setCalculatorMode] = useState<'miss' | 'attend'>('miss');
@@ -399,11 +400,11 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
             </div>
             
             {/* Warning messages */}
-            {calculatorMode === 'miss' && whatIfData.newPercentage < 75 && whatIfData.currentPercentage >= 75 && (
+            {calculatorMode === 'miss' && whatIfData.newPercentage < targetPercentage && whatIfData.currentPercentage >= targetPercentage && (
               <div className="mt-3 p-2 bg-gradient-to-r from-red-100 to-rose-100 dark:from-red-900/30 dark:to-rose-900/30 border-2 border-red-300 dark:border-red-700 rounded-md shadow-sm">
                 <p className="text-red-800 dark:text-red-300 font-semibold text-xs flex items-center gap-1.5">
                   <AlertTriangle className="w-3 h-3" />
-                  Warning: You'll drop below 75% attendance!
+                  Warning: You'll drop below {targetPercentage}% attendance!
                 </p>
               </div>
             )}
@@ -418,11 +419,11 @@ export function WhatIfCalculator({ subjects, stats, onClose }: WhatIfCalculatorP
             )}
 
             {/* Success messages for attendance boost */}
-            {calculatorMode === 'attend' && whatIfData.newPercentage >= 75 && whatIfData.currentPercentage < 75 && (
+            {calculatorMode === 'attend' && whatIfData.newPercentage >= targetPercentage && whatIfData.currentPercentage < targetPercentage && (
               <div className="mt-3 p-2 bg-gradient-to-r from-blue-100 to-indigo-100 dark:from-blue-900/30 dark:to-indigo-900/30 border-2 border-blue-300 dark:border-blue-700 rounded-md shadow-sm">
                 <p className="text-blue-800 dark:text-blue-300 font-semibold text-xs flex items-center gap-1.5">
                   <TrendingUp className="w-3 h-3" />
-                  Great! You'll reach the 75% attendance target!
+                  Great! You'll reach the {targetPercentage}% attendance target!
                 </p>
               </div>
             )}

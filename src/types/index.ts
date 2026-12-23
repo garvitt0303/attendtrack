@@ -39,5 +39,6 @@ export interface AttendanceStats {
   totalSubjects: number;
   overallPercentage: number;
   attendanceLevel: 'excellent' | 'good' | 'needs-improvement' | 'poor';
+  targetPercentage: number;
   calculations: AttendanceCalculations;
 }
