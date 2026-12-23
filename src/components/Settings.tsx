@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { exportAttendanceCsv } from '../utils/exportAttendance';
+import { TimetableSettings } from './TimetableSettings';
 import type { AttendanceRecord, Subject } from '../types';
 
 interface SettingsProps {
@@ -153,6 +154,9 @@ export function Settings({
             </p>
           </div>
         </div>
+
+        {/* College Timetable */}
+        <TimetableSettings />
 
         {/* Data */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md border-2 border-gray-200 dark:border-gray-700 overflow-hidden">
