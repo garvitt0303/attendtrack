@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Calendar, ArrowLeft, Moon, Sun, Sparkles, BarChart3, Target } from 'lucide-react';
+import { Plus, Calendar, ArrowLeft, Moon, Sun, Settings as SettingsIcon, BarChart3, Target } from 'lucide-react';
 import { useAttendance } from './hooks/useAttendance';
 import { useDarkMode } from './hooks/useDarkMode';
 import { AttendanceOverview } from './components/AttendanceOverview';
@@ -8,12 +8,13 @@ import { SubjectDetails } from './components/SubjectDetails';
 import { AttendanceHistory } from './components/AttendanceHistory';
 import AddSubjectModal from './components/AddSubjectModal';
 import { WhatIfCalculator } from './components/WhatIfCalculator';
+import { Settings } from './components/Settings';
 import type { Subject } from './types';
 
-type View = 'dashboard' | 'subject-details' | 'history' | 'add-subject' | 'what-if';
+type View = 'dashboard' | 'subject-details' | 'history' | 'add-subject' | 'what-if' | 'settings';
 
 function App() {
-  const { subjects, records, stats, targetPercentage, setTarget, addSubject, updateSubject, deleteSubject, markAttendance } = useAttendance();
+  const { subjects, records, stats, targetPercentage, setTarget, addSubject, updateSubject, deleteSubject, markAttendance, clearAllData } = useAttendance();
   const { isDarkMode, toggleDarkMode } = useDarkMode();
   const [currentView, setCurrentView] = useState<View>('dashboard');
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
@@ -53,6 +54,21 @@ function App() {
     addSubject(data.name, data.classesHeld, data.classesAttended, data.description, data.color);
     setCurrentView('dashboard');
   };
+
+  if (currentView === 'settings') {
+    return (
+      <Settings
+        isDarkMode={isDarkMode}
+        onToggleDarkMode={toggleDarkMode}
+        targetPercentage={targetPercentage}
+        onChangeTarget={setTarget}
+        subjects={subjects}
+        records={records}
+        onClearAllData={clearAllData}
+        onClose={() => setCurrentView('dashboard')}
+      />
+    );
+  }
 
   if (currentView === 'subject-details' && selectedSubject) {
     return (
@@ -99,14 +115,11 @@ function App() {
               <p className="text-sm text-indigo-100 font-medium">Professional attendance tracking</p>
             </div>
             <button
-              onClick={toggleDarkMode}
+              onClick={() => setCurrentView('settings')}
               className="p-2 rounded-lg bg-white/20 hover:bg-white/30 transition-colors duration-200"
+              aria-label="Open settings"
             >
-              {isDarkMode ? (
-                <Sun className="w-5 h-5 text-yellow-300" />
-              ) : (
-                <Moon className="w-5 h-5 text-white" />
-              )}
+              <SettingsIcon className="w-5 h-5 text-white" />
             </button>
           </div>
         </div>

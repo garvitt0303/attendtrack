@@ -69,6 +69,11 @@ export function useAttendance() {
     setRecords(prev => prev.filter(record => record.subjectId !== id));
   }, [setSubjects, setRecords]);
 
+  const clearAllData = useCallback(() => {
+    setSubjects([]);
+    setRecords([]);
+  }, [setSubjects, setRecords]);
+
   const markAttendance = useCallback((subjectId: string, status: 'present' | 'absent') => {
     const subject = subjects.find(s => s.id === subjectId);
     if (!subject) return;
@@ -171,5 +176,6 @@ export function useAttendance() {
     updateSubject,
     deleteSubject,
     markAttendance,
+    clearAllData,
   };
 }

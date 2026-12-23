@@ -2,33 +2,35 @@
 
 ## Product intent & audience
 
-- Study/subject tracking app built with Vite + React; users manage a list of subjects and track attendance per subject.
-- Primary flow: subjects list (home) → add subject via a form/modal.
-- Attendance target is user-configurable (default 75%) because minimum required attendance varies by university/college; target is a percentage input (1–100) with a persisted setting.
+- Study/subject attendance-tracking app (Vite + React): subjects list (home) → add subject; track attendance per subject.
+- Attendance target is user-configurable (default 75%), stored as a single persisted setting (1–100 percentage).
+- Now includes a dedicated Settings screen; audience is college students tracking minimum-attendance requirements.
 
 ## Brand personality & voice
 
-- Clean, friendly productivity-app tone; UI copy is short and action-oriented ("Add Subject", "No subjects added yet").
-- Target-related copy is target-aware and encouraging/warning-toned (e.g., "You'll drop below 65% attendance!").
+- Clean, friendly productivity tone; short action-oriented copy ("Add Subject", "No subjects added yet").
+- Target-related copy is encouraging/warning-toned (e.g., "You'll drop below 65% attendance!").
+- Destructive actions use cautionary copy (confirm pop-up warns action can't be undone, nudges export first).
 
 ## Visual design & UX direction
 
-- Tailwind CSS styling; lucide-react icons (plus icon used for add-subject affordances).
-- Home screen has an empty state ("No subjects added yet") card with a large plus icon; bottom bar holds the primary "Add Subject" action.
-- Pattern: empty-state cards should be fully tappable with subtle hover/press feedback — not decorative.
-- Target editor pattern: a tappable "Target: 75%" chip on the overview card opens a quick inline editor (percentage input + confirm checkmark), used instead of a separate settings page for this single setting.
-- Subject-card health uses green/amber/red thresholds computed relative to the target.
+- Tailwind CSS + lucide-react icons; React hooks; purple-indigo accent color currently.
+- Home header top-right now has a gear icon opening the Settings screen; the dark/light mode toggle was moved out of the header into Settings as a proper on/off switch.
+- Settings screen sections: Dark Mode toggle, Attendance Target (same setting as home Target chip), Export Attendance (CSV with item count), Clear All Data (confirmation dialog), About (name + version).
+- Established patterns: tappable empty-state cards with subtle hover/press feedback; inline "Target: X%" chip editor on overview card; subject-card health colors (green/amber/red) computed relative to target.
 
 ## Decisions, constraints & rationale
 
-- Attendance target (default 75%) was hardcoded; replaced with a single stored setting threaded through all consumers: stats calculations, overview card, sticky top bar, subject-card color thresholds, and What If calculator warnings/success messages — so no component computes against a stale value.
-- Kept the UI stack minimal (Tailwind + lucide-react + React hooks); no extra packages.
-- Empty-state card made fully clickable after the original plus icon was non-functional; bottom-bar button unchanged.
-- Build is verified (passes) after each change.
+- Header gear replaced the dark/light toggle to declutter the top bar; mode control lives in Settings.
+- Target setting is threaded through all consumers (stats, overview card, sticky top bar, card thresholds, What If messages) so nothing computes against a stale value.
+- Attendance target appears in two places (home chip + Settings) — both edit the same stored setting.
+- Clear All Data required a small addition to the data hook for full reset.
+- UI stack kept minimal (Tailwind + lucide-react + hooks); no extra packages unless requested.
+- Build verified after each change.
 
 ## Open questions & assumptions
 
-- Assumes the add-subject form opens as a form/modal from any entry point; exact layout not yet pinned down.
-- Assumes target should persist locally on device; no multi-profile/university preset system exists yet (user enters the percentage manually).
-- Whether other empty states share the non-interactive-card issue is unverified.
-- Whether a settings page will eventually consolidate the target editor (vs. the inline chip) is undecided.
+- Which proposed future Settings sections to build (user hasn't picked yet): target presets, week start day, backup/restore, reminders, low-attendance alerts, semester dates, grades/CGPA, timetable, per-subject targets, custom accent color.
+- Settings page may eventually consolidate the inline Target chip editor — undecided.
+- Assumes settings/data persist locally on device; no multi-profile or university preset system.
+- Add-subject form/modal layout not fully pinned down; other empty states unverified for the clickability fix.
