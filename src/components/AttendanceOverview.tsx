@@ -66,7 +66,7 @@ export function AttendanceOverview({ stats, onChangeTarget }: AttendanceOverview
               </p>
             )}
           
-            {stats.overallPercentage < target && calculations.classesToReach75 > 0 && (
+            {stats.overallPercentage < target && calculations.classesToReachTarget > 0 && (
               <p className="text-indigo-100 text-xs font-medium bg-white/20 px-2 py-1 rounded backdrop-blur-sm">
                 🎯 Attend {calculations.classesToReachTarget} more {calculations.classesToReachTarget === 1 ? 'class' : 'classes'} to reach {target}%
               </p>
@@ -126,7 +126,7 @@ export function AttendanceOverview({ stats, onChangeTarget }: AttendanceOverview
               </span>
             </div>
             <p className="text-2xl font-bold text-orange-600 dark:text-orange-400 mb-0.5">
-              {stats.overallPercentage < target ? calculations.classesToReach75 : calculations.canSafelyMiss}
+              {stats.overallPercentage < target ? calculations.classesToReachTarget : calculations.canSafelyMiss}
             </p>
             <p className="text-xs text-orange-600/80 dark:text-orange-400/80 font-medium">
               {stats.overallPercentage < target ? 'classes needed' : 'classes you can miss'}

@@ -139,7 +139,9 @@ export function useAttendance() {
     if (overallPercentage < targetPercentage) {
       const targetAttended = target * totalClasses;
       if (totalAttended < targetAttended) {
-        classesToReachTarget = Math.ceil((targetAttended - totalAttended) / target);
+        classesToReachTarget = target < 1
+          ? Math.ceil((targetAttended - totalAttended) / (1 - target))
+          : 0;
       }
     }
 
