@@ -156,7 +156,7 @@ export function Settings({
         </div>
 
         {/* College Timetable */}
-        <TimetableSettings />
+        <TimetableSettings subjects={subjects} />
 
         {/* Data */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md border-2 border-gray-200 dark:border-gray-700 overflow-hidden">

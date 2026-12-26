@@ -4,7 +4,8 @@
 
 - Study/subject attendance-tracking app (Vite + React): subjects list (home) → add subject; track attendance per subject.
 - Attendance target is user-configurable (default 75%), stored as a single persisted setting (1–100 percentage).
-- Now includes a dedicated Settings screen; audience is college students tracking minimum-attendance requirements.
+- Audience is college students tracking minimum-attendance requirements.
+- Timetable feature now offers two modes in Settings: (1) an editable weekly planner — pick a subject or custom class, day, start/end time, room/note; entries are editable and deletable, organized by day, with subject colors shown beside each class; (2) the existing image/PDF timetable upload with preview/replace/remove.
 
 ## Brand personality & voice
 
@@ -15,22 +16,25 @@
 ## Visual design & UX direction
 
 - Tailwind CSS + lucide-react icons; React hooks; purple-indigo accent color currently.
-- Home header top-right now has a gear icon opening the Settings screen; the dark/light mode toggle was moved out of the header into Settings as a proper on/off switch.
-- Settings screen sections: Dark Mode toggle, Attendance Target (same setting as home Target chip), Export Attendance (CSV with item count), Clear All Data (confirmation dialog), About (name + version).
-- Established patterns: tappable empty-state cards with subtle hover/press feedback; inline "Target: X%" chip editor on overview card; subject-card health colors (green/amber/red) computed relative to target.
+- Home header top-right gear icon opens Settings; dark/light toggle lives in Settings as an on/off switch, not the header.
+- Settings sections: Dark Mode toggle, Attendance Target (same setting as home Target chip), Timetable (create/upload dual-mode), Export Attendance (CSV with item count), Clear All Data (confirmation dialog), About (name + version).
+- Established patterns: tappable empty-state cards with subtle hover/press feedback; inline "Target: X%" chip editor on overview card; subject-card health colors (green/amber/red) computed relative to target; subject colors reused as visual keys (e.g., beside timetable entries).
 
 ## Decisions, constraints & rationale
 
 - Header gear replaced the dark/light toggle to declutter the top bar; mode control lives in Settings.
 - Target setting is threaded through all consumers (stats, overview card, sticky top bar, card thresholds, What If messages) so nothing computes against a stale value.
 - Attendance target appears in two places (home chip + Settings) — both edit the same stored setting.
+- Timetable section replaced the upload-only flow with dual modes (editable planner + upload) rather than removing upload, preserving prior functionality.
+- Timetable planner entries persist locally on device, stored by day; entries can link to existing subjects or be custom classes.
 - Clear All Data required a small addition to the data hook for full reset.
 - UI stack kept minimal (Tailwind + lucide-react + hooks); no extra packages unless requested.
 - Build verified after each change.
 
 ## Open questions & assumptions
 
-- Which proposed future Settings sections to build (user hasn't picked yet): target presets, week start day, backup/restore, reminders, low-attendance alerts, semester dates, grades/CGPA, timetable, per-subject targets, custom accent color.
+- Remaining proposed future Settings sections (user hasn't picked): target presets, week start day, backup/restore, reminders, low-attendance alerts, semester dates, grades/CGPA, per-subject targets, custom accent color.
 - Settings page may eventually consolidate the inline Target chip editor — undecided.
+- Whether timetable entries should feed into attendance stats or What If calculations — not addressed yet.
 - Assumes settings/data persist locally on device; no multi-profile or university preset system.
 - Add-subject form/modal layout not fully pinned down; other empty states unverified for the clickability fix.
