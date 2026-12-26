@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Calendar, ArrowLeft, Moon, Sun, Settings as SettingsIcon, BarChart3, Target } from 'lucide-react';
+import { Plus, Calendar, CalendarDays, Moon, Sun, Settings as SettingsIcon, BarChart3, Target } from 'lucide-react';
 import { useAttendance } from './hooks/useAttendance';
 import { useDarkMode } from './hooks/useDarkMode';
 import { AttendanceOverview } from './components/AttendanceOverview';
@@ -9,9 +9,10 @@ import { AttendanceHistory } from './components/AttendanceHistory';
 import AddSubjectModal from './components/AddSubjectModal';
 import { WhatIfCalculator } from './components/WhatIfCalculator';
 import { Settings } from './components/Settings';
+import { TimetableScreen } from './components/TimetableScreen';
 import type { Subject } from './types';
 
-type View = 'dashboard' | 'subject-details' | 'history' | 'add-subject' | 'what-if' | 'settings';
+type View = 'dashboard' | 'subject-details' | 'history' | 'add-subject' | 'what-if' | 'timetable' | 'settings';
 
 function App() {
   const { subjects, records, stats, targetPercentage, setTarget, addSubject, updateSubject, deleteSubject, markAttendance, clearAllData } = useAttendance();
@@ -54,6 +55,15 @@ function App() {
     addSubject(data.name, data.classesHeld, data.classesAttended, data.description, data.color);
     setCurrentView('dashboard');
   };
+
+  if (currentView === 'timetable') {
+    return (
+      <TimetableScreen
+        subjects={subjects}
+        onClose={() => setCurrentView('dashboard')}
+      />
+    );
+  }
 
   if (currentView === 'settings') {
     return (
@@ -154,7 +164,7 @@ function App() {
         </div>
       </div>
       {/* Main Content */}
-      <div className="max-w-md mx-auto p-4 pb-24 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 min-h-screen">
+      <div className="max-w-md mx-auto p-4 pb-44 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 min-h-screen">
         {/* Overview Card */}
         <AttendanceOverview stats={stats} onChangeTarget={setTarget} />
 
@@ -191,29 +201,34 @@ function App() {
 
         {/* Action Buttons */}
         <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 p-4 shadow-2xl backdrop-blur-sm">
-          <div className="max-w-md mx-auto flex gap-3">
+          <div className="max-w-md mx-auto grid grid-cols-2 gap-2">
             <button
               onClick={() => setCurrentView('add-subject')}
-              className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 rounded-lg font-semibold transition-all duration-200 text-sm shadow-lg hover:shadow-xl transform hover:scale-105"
+              className="flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 rounded-lg font-semibold transition-all duration-200 text-sm shadow-lg hover:shadow-xl transform hover:scale-105"
             >
               <Plus className="w-4 h-4" />
               Add Subject
             </button>
-            <div className="flex gap-2 flex-1">
-              <button
-                onClick={() => setCurrentView('what-if')}
-                className="flex-1 flex items-center justify-center gap-1 border-2 border-indigo-300 dark:border-indigo-500 text-indigo-700 dark:text-indigo-300 py-3 rounded-lg font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all duration-200 text-xs hover:border-indigo-400 dark:hover:border-indigo-400"
-              >
-                What If?
-              </button>
-              <button
+            <button
+              onClick={() => setCurrentView('timetable')}
+              className="flex items-center justify-center gap-1.5 border-2 border-emerald-300 dark:border-emerald-500 text-emerald-700 dark:text-emerald-300 py-3 rounded-lg font-semibold hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-all duration-200 text-xs"
+            >
+              <CalendarDays className="w-4 h-4" />
+              Timetable
+            </button>
+            <button
+              onClick={() => setCurrentView('what-if')}
+              className="flex items-center justify-center gap-1 border-2 border-indigo-300 dark:border-indigo-500 text-indigo-700 dark:text-indigo-300 py-3 rounded-lg font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all duration-200 text-xs"
+            >
+              What If?
+            </button>
+            <button
               onClick={() => setCurrentView('history')}
-                className="flex-1 flex items-center justify-center gap-1 border-2 border-purple-300 dark:border-purple-500 text-purple-700 dark:text-purple-300 py-3 rounded-lg font-semibold hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 text-xs hover:border-purple-400 dark:hover:border-purple-400"
+              className="flex items-center justify-center gap-1 border-2 border-purple-300 dark:border-purple-500 text-purple-700 dark:text-purple-300 py-3 rounded-lg font-semibold hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 text-xs"
             >
               <Calendar className="w-4 h-4" />
               History
             </button>
-            </div>
           </div>
         </div>
       </div>
