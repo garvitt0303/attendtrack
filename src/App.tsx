@@ -126,7 +126,7 @@ function App() {
             </div>
             <button
               onClick={() => setCurrentView('settings')}
-              className="p-2 rounded-lg bg-white/20 hover:bg-white/30 transition-colors duration-200"
+              className="p-2 rounded-full border border-white/25 text-white/90 hover:bg-white/15 hover:text-white transition-all duration-200"
               aria-label="Open settings"
             >
               <SettingsIcon className="w-5 h-5 text-white" />
