@@ -1,3 +1,4 @@
+Check the AttendTrack-github folder for the preview(screenshots) of application 
 # AttendTrack
 
 **Track smarter. Plan better. Stay on target.**
