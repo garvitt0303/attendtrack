@@ -164,7 +164,7 @@ function App() {
         </div>
       </div>
       {/* Main Content */}
-      <div className="max-w-md mx-auto p-4 pb-44 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 min-h-screen">
+      <div className="max-w-md mx-auto p-4 pb-24 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 min-h-screen">
         {/* Overview Card */}
         <AttendanceOverview stats={stats} onChangeTarget={setTarget} />
 
@@ -200,34 +200,34 @@ function App() {
         )}
 
         {/* Action Buttons */}
-        <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 p-4 shadow-2xl backdrop-blur-sm">
-          <div className="max-w-md mx-auto grid grid-cols-2 gap-2">
+        <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-gray-800/95 border-t border-gray-200 dark:border-gray-700 px-2 pt-2 shadow-2xl backdrop-blur-md safe-area-bottom">
+          <div className="max-w-md mx-auto grid grid-cols-4 gap-1">
             <button
               onClick={() => setCurrentView('add-subject')}
-              className="flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 rounded-lg font-semibold transition-all duration-200 text-sm shadow-lg hover:shadow-xl transform hover:scale-105"
+              className="min-w-0 flex items-center justify-center gap-1 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white min-h-[40px] px-1 rounded-lg font-semibold transition-all duration-200 text-[11px] whitespace-nowrap shadow-md active:scale-95"
             >
-              <Plus className="w-4 h-4" />
-              Add Subject
+              <Plus className="w-3.5 h-3.5 flex-shrink-0" />
+              <span className="truncate">Add Subject</span>
             </button>
             <button
               onClick={() => setCurrentView('timetable')}
-              className="flex items-center justify-center gap-1.5 border-2 border-emerald-300 dark:border-emerald-500 text-emerald-700 dark:text-emerald-300 py-3 rounded-lg font-semibold hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-all duration-200 text-xs"
+              className="min-w-0 flex items-center justify-center gap-1 border-2 border-emerald-300 dark:border-emerald-500 text-emerald-700 dark:text-emerald-300 min-h-[40px] px-1 rounded-lg font-semibold hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-all duration-200 text-[11px] whitespace-nowrap active:scale-95"
             >
-              <CalendarDays className="w-4 h-4" />
-              Timetable
+              <CalendarDays className="w-3.5 h-3.5 flex-shrink-0" />
+              <span className="truncate">Timetable</span>
             </button>
             <button
               onClick={() => setCurrentView('what-if')}
-              className="flex items-center justify-center gap-1 border-2 border-indigo-300 dark:border-indigo-500 text-indigo-700 dark:text-indigo-300 py-3 rounded-lg font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all duration-200 text-xs"
+              className="min-w-0 flex items-center justify-center gap-1 border-2 border-indigo-300 dark:border-indigo-500 text-indigo-700 dark:text-indigo-300 min-h-[40px] px-1 rounded-lg font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all duration-200 text-[11px] whitespace-nowrap active:scale-95"
             >
-              What If?
+              <span className="truncate">What If?</span>
             </button>
             <button
               onClick={() => setCurrentView('history')}
-              className="flex items-center justify-center gap-1 border-2 border-purple-300 dark:border-purple-500 text-purple-700 dark:text-purple-300 py-3 rounded-lg font-semibold hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 text-xs"
+              className="min-w-0 flex items-center justify-center gap-1 border-2 border-purple-300 dark:border-purple-500 text-purple-700 dark:text-purple-300 min-h-[40px] px-1 rounded-lg font-semibold hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 text-[11px] whitespace-nowrap active:scale-95"
             >
-              <Calendar className="w-4 h-4" />
-              History
+              <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
+              <span className="truncate">History</span>
             </button>
           </div>
         </div>
