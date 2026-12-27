@@ -25,7 +25,6 @@ AttendTrack helps university students monitor their overall and subject-wise att
 - **Personalization:** Dark mode and data reset controls.
 
 ## Screenshots
-
 ## 📱 Application Screenshots
 
 | Dashboard | Add Subject | Settings |
@@ -76,6 +75,6 @@ These are proposed enhancements, not claims of currently implemented features.
 
 ## Author
 
-**Garvit** — Solo Developer
+**Garvit Mahour** — Solo Developer
 
 B.Tech Computer Engineering | AI-assisted application development
