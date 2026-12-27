@@ -75,6 +75,6 @@ These are proposed enhancements, not claims of currently implemented features.
 
 ## Author
 
-**Garvit Mahour** — Solo Developer
+**Garvit** — Solo Developer
 
 B.Tech Computer Engineering | AI-assisted application development
