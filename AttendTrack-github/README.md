@@ -25,18 +25,20 @@ AttendTrack helps university students monitor their overall and subject-wise att
 - **Personalization:** Dark mode and data reset controls.
 
 ## Screenshots
+## 📱 Application Screenshots
 
-| Dashboard | Add subject | Settings |
+| Dashboard | Add Subject | Settings |
 |:---:|:---:|:---:|
-| <img src="screenshots/dashboard.webp" width="230" alt="Attendance dashboard"> | <img src="screenshots/add-subject.webp" width="230" alt="Add subject"> | <img src="screenshots/settings.webp" width="230" alt="Settings"> |
+| <img src="./screenshots/dashboard.webp" width="250"> | <img src="./screenshots/add-subject.webp" width="250"> | <img src="./screenshots/settings.webp" width="250"> |
 
-| Create timetable | Upload timetable | History |
+| Create Timetable | Upload Timetable | Attendance History |
 |:---:|:---:|:---:|
-| <img src="screenshots/create-timetable.webp" width="230" alt="Weekly timetable"> | <img src="screenshots/upload-timetable.webp" width="230" alt="Uploaded timetable"> | <img src="screenshots/attendance-history.webp" width="230" alt="Attendance history"> |
+| <img src="./screenshots/create-timetable.webp" width="250"> | <img src="./screenshots/upload-timetable.webp" width="250"> | <img src="./screenshots/attendance-history.webp" width="250"> |
 
-| Predict missed classes | Predict attended classes | CSV export preview |
+| Predict Missed Classes | Predict Attended Classes | CSV Export |
 |:---:|:---:|:---:|
-| <img src="screenshots/predict-missing.webp" width="230" alt="Missing classes prediction"> | <img src="screenshots/predict-attending.webp" width="230" alt="Attending classes prediction"> | <img src="screenshots/csv-export.webp" width="230" alt="Exported attendance report"> |
+| <img src="./screenshots/predict-missing.webp" width="250"> | <img src="./screenshots/predict-attending.webp" width="250"> | <img src="./screenshots/csv-export.webp" width="250"> |
+
 
 ## Attendance calculation logic
 
