@@ -2,11 +2,12 @@
 
 ## Product intent & audience
 
-- Study/subject attendance-tracking app (Vite + React): subjects list (home) → add subject; track attendance per subject.
+- AttendTrack: study/subject attendance-tracking app (Vite + React); subjects list (home) → add subject; track attendance per subject.
 - Attendance target is user-configurable (default 75%), stored as a single persisted setting (1–100 percentage).
 - Audience is college students tracking minimum-attendance requirements.
-- Timetable is a dedicated screen with two modes: (1) editable weekly planner — subject or custom class, day, start/end time, room/note, entries editable/deletable, organized by day, subject colors beside each class; (2) image/PDF timetable upload with preview/replace/remove.
+- Timetable is a dedicated screen with two modes: (1) editable weekly planner — subject or custom class, day, start/end time, room/note, organized by day, subject colors beside each class; (2) image/PDF timetable upload with preview/replace/remove.
 - Bottom-nav actions: Add Subject, Timetable, What If?, History.
+- Mobile delivery: Bolt can't convert a web project to native in place; solution is an Expo WebView shell in `mobile/` that loads the published web app full-screen (web version untouched).
 
 ## Brand personality & voice
 
@@ -16,27 +17,31 @@
 
 ## Visual design & UX direction
 
-- Tailwind CSS + lucide-react icons; React hooks; purple-indigo accent color currently.
-- Footer/bottom nav: single compact row with four equal-sized buttons (Add Subject, Timetable, What If?, History), smaller buttons and tighter spacing to minimize screen occlusion; iOS safe-area padding; stronger contrast for correct placement. Main content uses reduced bottom padding to avoid hiding content behind the footer — user rejected the earlier two-row layout for hiding too much of the main screen.
-- Home header top-right gear icon opens Settings; dark/light toggle lives in Settings as an on/off switch, not the header.
-- Settings sections: Dark Mode toggle, Attendance Target (same setting as home Target chip), Export Attendance (CSV with item count), Clear All Data (confirmation dialog), About (name + version).
-- Established patterns: tappable empty-state cards with subtle hover/press feedback; inline "Target: X%" chip editor on overview card; subject-card health colors (green/amber/red) computed relative to target; subject colors reused as visual keys (e.g., beside timetable entries).
+- Tailwind CSS + lucide-react icons; React hooks; indigo/purple accent.
+- Bottom nav: single compact row, four equal buttons, tighter spacing to minimize occlusion; iOS safe-area padding; reduced bottom padding on main content. User rejected a two-row layout (hid too much screen).
+- Header top-right gear icon opens Settings; dark/light toggle lives in Settings, not the header.
+- Settings sections: Dark Mode toggle, Attendance Target, Export Attendance (CSV), Clear All Data (confirmation dialog), About.
+- Patterns: tappable empty-state cards with hover/press feedback; inline "Target: X%" chip editor on overview card; subject-card health colors (green/amber/red) relative to target; subject colors reused as visual keys.
+- Mobile shell: indigo loading splash with app name, offline screen with "Try Again", pull-to-refresh, app named AttendTrack with icon and theme colors, tablet support.
 
 ## Decisions, constraints & rationale
 
-- Footer was consolidated back to one row per user feedback: two-row layout hid too much of the main screen; smaller button size and tighter spacing were accepted trade-offs for visibility.
-- Header gear replaced the dark/light toggle to declutter the top bar; mode control lives in Settings.
-- Timetable moved out of Settings into a dedicated screen (bottom-nav button) to make it a primary feature; planner + upload modes preserved.
-- Target setting is threaded through all consumers (stats, overview card, sticky top bar, card thresholds, What If messages) so nothing computes against a stale value; editable from home chip + Settings (same stored setting).
-- Timetable planner entries persist locally on device, stored by day; entries can link to existing subjects or be custom classes.
+- Footer consolidated to one row per user feedback (two-row hid too much); smaller buttons accepted trade-off.
+- Gear icon replaced dark/light toggle to declutter header; mode control lives in Settings.
+- Timetable promoted to dedicated screen (bottom-nav) as a primary feature.
+- Target setting threaded through all consumers (stats, overview, sticky bar, thresholds, What If messages) to avoid stale values; editable from home chip + Settings (same stored setting).
+- Timetable planner entries persist locally, stored by day; can link to subjects or be custom classes.
 - Clear All Data required a small addition to the data hook for full reset.
-- UI stack kept minimal (Tailwind + lucide-react + hooks); no extra packages unless requested.
-- Build verified after each change.
+- UI stack minimal (Tailwind + lucide-react + hooks); no extra packages unless requested.
+- APK building happens via Expo EAS outside Bolt; documented user steps: download zip, `npm install`, `eas login`, `eas build -p android --profile preview` (EAS config in `mobile/`).
+- Mobile shell typechecks cleanly; web build verified untouched afterward. WebView shell needed a version-pinned dependency to match React Native requirements.
+- Shell app auto-picks up web updates without rebuild; limitation: requires internet (no full offline support).
 
 ## Open questions & assumptions
 
-- Proposed future Settings sections (user hasn't picked): target presets, week start day, backup/restore, reminders, low-attendance alerts, semester dates, grades/CGPA, per-subject targets, custom accent color.
-- Settings page may eventually consolidate the inline Target chip editor — undecided.
-- Whether timetable entries should feed into attendance stats or What If calculations — not addressed yet.
-- Assumes settings/data persist locally on device; no multi-profile or university preset system.
-- Add-subject form/modal layout not fully pinned down; other empty states unverified for the clickability fix.
+- Future Settings candidates (user hasn't picked): target presets, week start day, backup/restore, reminders, low-attendance alerts, semester dates, grades/CGPA, per-subject targets, custom accent color.
+- Settings may eventually consolidate the inline Target chip editor — undecided.
+- Whether timetable entries should feed attendance stats or What If — not addressed.
+- Assumes settings/data persist locally on device; no multi-profile or university presets.
+- Fully offline native version would require rebuilding mobile-first — offered, not requested.
+- User hasn't yet run the EAS build or confirmed the published web URL / APK flow works end-to-end.
